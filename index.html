@@ -3,39 +3,36 @@
   <head>
     <meta charset="UTF-8" />
 
-    <!-- Favicon -->
     <link
       rel="icon"
       type="image/svg+xml"
       href="/favicon.svg"
     />
 
-    <!-- Responsive Design -->
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0"
     />
 
-    <!-- Website Title -->
     <title>BiharBoardStudy</title>
-
     <!-- Google Analytics -->
-    <script
-      async
-      src="https://www.googletagmanager.com/gtag/js?id=G-N142BFMPW7"
-    ></script>
+<script
+  async
+  src="https://www.googletagmanager.com/gtag/js?id=G-N142BFMPW7"
+></script>
 
-    <script>
-      window.dataLayer = window.dataLayer || [];
+<script>
+  window.dataLayer = window.dataLayer || [];
 
-      function gtag() {
-        dataLayer.push(arguments);
-      }
+  function gtag() {
+    dataLayer.push(arguments);
+  }
 
-      gtag("js", new Date());
+  gtag("js", new Date());
 
-      gtag("config", "G-N142BFMPW7");
-    </script>
+  gtag("config", "G-N142BFMPW7");
+</script>
+
 
     <!-- GitHub Pages SPA Redirect -->
     <script type="text/javascript">
@@ -52,9 +49,7 @@
           window.history.replaceState(
             null,
             null,
-            l.pathname.slice(0, -1) +
-              decoded +
-              l.hash
+            l.pathname.slice(0, -1) + decoded + l.hash
           );
         }
       })(window.location);
@@ -64,10 +59,6 @@
   <body>
     <div id="root"></div>
 
-    <!-- React App -->
-    <script
-      type="module"
-      src="/src/main.jsx"
-    ></script>
+    <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

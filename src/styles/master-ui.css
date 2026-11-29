@@ -1,0 +1,1564 @@
+/* =========================================================
+   BIHARBOARDSTUDY — MASTER PAGE UI SYSTEM
+   Matches Homepage & Class 10 Hindi Reference Screenshots
+   ========================================================= */
+
+.bbs-page {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background: var(--bbs-white);
+  color: var(--bbs-text);
+  overflow-x: hidden;
+  padding-bottom: 34px;
+}
+
+.bbs-page::before,
+.bbs-page::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+.bbs-page::before {
+  left: 0;
+  width: 160px;
+  height: 220px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 220' preserveAspectRatio='none'%3E%3Cpath d='M0 40 C 32 115, 76 175, 160 220 L 0 220 Z' fill='%23E60012' opacity='0.12'/%3E%3Cpath d='M0 105 C 24 155, 58 195, 118 220 L 0 220 Z' fill='%23E60012' opacity='0.9'/%3E%3C/svg%3E");
+}
+
+.bbs-page::after {
+  right: 0;
+  width: 190px;
+  height: 240px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 190 240' preserveAspectRatio='none'%3E%3Cpath d='M190 15 C 148 110, 96 185, 0 240 L 190 240 Z' fill='%23E60012' opacity='0.12'/%3E%3Cpath d='M190 65 C 156 140, 118 196, 48 240 L 190 240 Z' fill='%23E60012' opacity='0.94'/%3E%3C/svg%3E");
+}
+
+.bbs-page *,
+.bbs-page *::before,
+.bbs-page *::after {
+  box-sizing: border-box;
+}
+
+.bbs-wrap {
+  position: relative;
+  z-index: 2;
+  width: min(1240px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+/* =========================================================
+   1. MASTER SUB-PAGE HERO (CURVED RED RIBBONS + BSEB BACKDROP)
+   ========================================================= */
+
+.bbs-subhero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--bbs-white) 0%, var(--bbs-soft) 100%);
+  padding: 20px 0 12px;
+}
+
+/* Smooth curved bottom-left red crescent */
+.bbs-subhero-curve-left {
+  position: absolute;
+  left: -4px;
+  bottom: -10px;
+  width: 185px;
+  height: 130px;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 160' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='gL' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FF1F30'/%3E%3Cstop offset='55%25' stop-color='%23E60012'/%3E%3Cstop offset='100%25' stop-color='%23B5000B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 8 C 22 60, 74 112, 184 150 C 110 144, 48 124, 0 88 Z' fill='%23E60012' opacity='0.16'/%3E%3Cpath d='M0 28 C 22 76, 68 122, 166 154 C 96 148, 40 130, 0 100 Z' fill='url(%23gL)'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Smooth flowing right red ribbon wave */
+.bbs-subhero-curve-right {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 390px;
+  height: 100%;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 290' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='gR' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FF2838'/%3E%3Cstop offset='55%25' stop-color='%23E60012'/%3E%3Cstop offset='100%25' stop-color='%23A8000A'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M255 0 L390 0 L390 245 C325 225, 255 185, 222 128 C196 84, 212 32, 255 0 Z' fill='%23E60012' opacity='0.16'/%3E%3Cpath d='M318 0 L390 0 L390 225 C346 196, 304 146, 286 88 C276 52, 290 20, 318 0 Z' fill='url(%23gR)'/%3E%3Cpath d='M292 22 C276 74, 300 138, 390 202 L390 232 C292 162, 256 92, 292 22 Z' fill='%23FFFFFF' opacity='0.22'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* BSEB Patna Building Watermark */
+.bbs-subhero-building {
+  position: absolute;
+  top: 0;
+  right: 13%;
+  width: 560px;
+  max-width: 48vw;
+  height: auto;
+  opacity: 0.72;
+  filter: grayscale(100%) contrast(1.08);
+  pointer-events: none;
+  z-index: 1;
+  -webkit-mask-image: radial-gradient(ellipse 74% 80% at 50% 45%, #000 40%, rgba(0, 0, 0, 0.45) 70%, transparent 96%);
+  mask-image: radial-gradient(ellipse 74% 80% at 50% 45%, #000 40%, rgba(0, 0, 0, 0.45) 70%, transparent 96%);
+}
+
+:root[data-bbs-theme="dark"] .bbs-subhero-building {
+  opacity: 0.14;
+  filter: invert(1);
+}
+
+.bbs-subhero-grid {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 16px;
+}
+
+.bbs-back-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--bbs-border);
+  background: var(--bbs-card-bg);
+  color: var(--bbs-text);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-bottom: 10px;
+  box-shadow: 0 4px 12px rgba(17, 17, 17, 0.05);
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.bbs-back-pill:hover {
+  border-color: var(--bbs-red);
+  color: var(--bbs-red);
+  transform: translateX(-3px);
+}
+
+.bbs-subhero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 15px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #e74d56 0%, #e60012 52%, #b5000b 100%);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  box-shadow: 0 6px 16px rgba(230, 0, 18, 0.24);
+}
+
+.bbs-subhero-title {
+  margin-top: 10px;
+  font-size: clamp(32px, 3.85vw, 46px);
+  font-weight: 900;
+  line-height: 1.06;
+  letter-spacing: -1px;
+  color: var(--bbs-text);
+}
+
+.bbs-subhero-title .bbs-red-underline {
+  position: relative;
+  display: inline-block;
+  color: var(--bbs-red);
+}
+
+.bbs-subhero-title .bbs-red-underline::after {
+  content: "";
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  bottom: -9px;
+  height: 12px;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 14' preserveAspectRatio='none'%3E%3Cpath d='M3 10 Q 110 1 217 8 Q 110 7 3 12 Z' fill='%23E60012'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+.bbs-subhero-subtitle {
+  margin-top: 12px;
+  max-width: 470px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--bbs-text-secondary);
+  font-weight: 500;
+}
+
+.bbs-subhero-pills {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.bbs-subhero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  background: var(--bbs-card-bg);
+  border: 1px solid var(--bbs-border);
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--bbs-text);
+  box-shadow: 0 4px 12px rgba(17, 17, 17, 0.04);
+}
+
+.bbs-subhero-visual {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  min-height: 185px;
+}
+
+.bbs-hero-cap-img {
+  width: 100%;
+  max-width: 365px;
+  height: auto;
+  max-height: 230px;
+  object-fit: contain;
+  display: block;
+  margin-right: -6px;
+  margin-bottom: -14px;
+  filter: drop-shadow(0 18px 26px rgba(17, 17, 17, 0.2));
+}
+
+.bbs-subject-visual-box {
+  position: relative;
+  width: 305px;
+  max-width: 100%;
+  aspect-ratio: 1200 / 896;
+  margin-right: -4px;
+  margin-bottom: -12px;
+  flex-shrink: 0;
+}
+
+/* Book Divider Rule */
+.bbs-book-divider {
+  position: relative;
+  z-index: 3;
+  margin: 10px auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: min(540px, 88%);
+}
+
+.bbs-book-divider span {
+  flex: 1;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--bbs-red), transparent);
+}
+
+/* =========================================================
+   2. LEFT-RED-ACCENT CARDS (CLASS / STREAM / SUBJECT)
+   ========================================================= */
+
+.bbs-cards-section {
+  position: relative;
+  z-index: 2;
+  padding: 10px 0 18px;
+}
+
+.bbs-section-title-center {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.bbs-section-title-center span {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  color: var(--bbs-red);
+  text-transform: uppercase;
+}
+
+.bbs-section-title-center h2 {
+  margin-top: 4px;
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 900;
+  color: var(--bbs-text);
+  letter-spacing: -0.4px;
+}
+
+.bbs-section-title-center h2 em {
+  font-style: italic;
+  color: var(--bbs-red);
+}
+
+.bbs-section-title-center p {
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--bbs-text-secondary);
+}
+
+.bbs-accent-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.bbs-accent-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.bbs-accent-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.bbs-accent-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 18px;
+  background: var(--bbs-card-bg);
+  border: 1px solid var(--bbs-border);
+  border-left: 4px solid var(--bbs-red);
+  border-radius: 16px;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(17, 17, 17, 0.065), 0 1px 3px rgba(17, 17, 17, 0.03);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+}
+
+.bbs-accent-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--bbs-red);
+  background: var(--bbs-red-tint);
+  box-shadow: var(--bbs-shadow-hover);
+}
+
+.bbs-accent-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  background: var(--bbs-red-tint);
+  border: 1px solid transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+:root[data-bbs-theme="dark"] .bbs-accent-icon {
+  border-color: var(--bbs-red-border);
+}
+
+.bbs-accent-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.bbs-accent-label {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  color: var(--bbs-red);
+  margin-bottom: 2px;
+}
+
+.bbs-accent-body h3 {
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--bbs-text);
+  line-height: 1.2;
+}
+
+.bbs-accent-body h4 {
+  margin-top: 2px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--bbs-red);
+}
+
+.bbs-accent-body p {
+  margin-top: 4px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--bbs-text-secondary);
+}
+
+.bbs-accent-arrow {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--bbs-red-tint);
+  color: var(--bbs-red);
+  font-weight: 900;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.bbs-accent-card:hover .bbs-accent-arrow {
+  background: var(--bbs-red);
+  color: #ffffff;
+  transform: translateX(3px);
+}
+
+/* =========================================================
+   3. SUBJECT RESOURCE CARDS (4-CARD GRID MATCHING HINDI REF)
+   ========================================================= */
+
+.bbs-res-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.bbs-res-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 18px;
+  background: var(--bbs-card-bg);
+  border: 1px solid var(--bbs-border);
+  border-radius: 18px;
+  cursor: pointer;
+  box-shadow: var(--bbs-shadow);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+}
+
+.bbs-res-card.is-featured {
+  background: var(--bbs-red-tint);
+  border-color: var(--bbs-red-border);
+}
+
+.bbs-res-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--bbs-red);
+  box-shadow: var(--bbs-shadow-hover);
+}
+
+.bbs-res-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.bbs-res-head-left {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.bbs-res-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  background: var(--bbs-red-tint);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.bbs-res-head-text h3 {
+  font-size: 17px;
+  font-weight: 900;
+  color: var(--bbs-text);
+  line-height: 1.15;
+}
+
+.bbs-res-head-text span {
+  display: block;
+  margin-top: 2px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--bbs-red);
+}
+
+.bbs-res-count {
+  min-width: 34px;
+  height: 30px;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: var(--bbs-card-bg);
+  border: 1px solid var(--bbs-red-border);
+  color: var(--bbs-red);
+  font-size: 12.5px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.bbs-res-desc {
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--bbs-text-secondary);
+  flex: 1;
+}
+
+.bbs-res-btn {
+  margin-top: 16px;
+  width: fit-content;
+  padding: 9px 20px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, #e60012, #b5000b);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(230, 0, 18, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bbs-res-card:hover .bbs-res-btn {
+  transform: translateX(3px);
+  box-shadow: 0 12px 24px rgba(230, 0, 18, 0.34);
+}
+
+/* =========================================================
+   4. DARK SMART PREPARATION TIP BANNER
+   ========================================================= */
+
+.bbs-tip-section {
+  padding: 6px 0 22px;
+}
+
+.bbs-dark-tip-banner {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 20% 50%, rgba(230, 0, 18, 0.28), transparent 45%),
+    linear-gradient(120deg, #111111 0%, #1b0b0d 60%, #111111 100%);
+  padding: 20px 28px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  color: #ffffff;
+  box-shadow: 0 18px 40px rgba(17, 17, 17, 0.2);
+}
+
+.bbs-dark-tip-banner::after {
+  content: "";
+  position: absolute;
+  right: -30px;
+  top: 0;
+  bottom: 0;
+  width: 110px;
+  background: linear-gradient(180deg, #e60012, #b5000b);
+  transform: skewX(-18deg);
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.bbs-dark-tip-visual {
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bbs-dark-tip-content {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+}
+
+.bbs-tip-badge {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #e60012, #b5000b);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.bbs-dark-tip-content h3 {
+  font-size: clamp(18px, 2.2vw, 23px);
+  font-weight: 900;
+  color: #ffffff;
+}
+
+.bbs-dark-tip-content p {
+  margin-top: 5px;
+  font-size: 13.5px;
+  color: #d4d4d4;
+  line-height: 1.5;
+}
+
+/* =========================================================
+   5. QUICK-ACCESS 4-PILL STRIP (BOTTOM OF SUBJECT PAGE)
+   ========================================================= */
+
+.bbs-quick-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  padding: 4px 0 18px;
+}
+
+.bbs-quick-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 15px;
+  background: var(--bbs-card-bg);
+  border: 1px solid var(--bbs-border);
+  border-radius: 14px;
+  cursor: pointer;
+  box-shadow: var(--bbs-shadow);
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.bbs-quick-pill:hover {
+  transform: translateY(-3px);
+  border-color: var(--bbs-red);
+  background: var(--bbs-red-tint);
+}
+
+.bbs-quick-pill-left {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.bbs-quick-pill-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--bbs-red-tint);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.bbs-quick-pill-text strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 850;
+  color: var(--bbs-text);
+}
+
+.bbs-quick-pill-text span {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--bbs-text-secondary);
+}
+
+.bbs-quick-pill-arrow {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--bbs-red-tint);
+  color: var(--bbs-red);
+  font-size: 13px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   6. SMART PREPARATION 6-CARD SECTION
+   ========================================================= */
+
+.bbs-smart-prep-section {
+  position: relative;
+  z-index: 2;
+  padding: 4px 0 18px;
+}
+
+.bbs-smart-prep-head {
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.bbs-smart-prep-pill-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 8px;
+}
+
+.bbs-smart-prep-line {
+  width: 90px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--bbs-red));
+}
+
+.bbs-smart-prep-line.right {
+  background: linear-gradient(90deg, var(--bbs-red), transparent);
+}
+
+.bbs-smart-prep-pill {
+  padding: 4px 16px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #e60012, #b5000b);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+}
+
+.bbs-smart-prep-head h2 {
+  font-size: clamp(22px, 2.8vw, 28px);
+  font-weight: 900;
+  color: var(--bbs-text);
+}
+
+.bbs-smart-prep-head h2 em {
+  font-style: italic;
+  color: var(--bbs-red);
+}
+
+.bbs-smart-prep-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+}
+
+.bbs-smart-prep-card {
+  padding: 14px 10px;
+  background: var(--bbs-card-bg);
+  border: 1px solid var(--bbs-border);
+  border-radius: 14px;
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(17, 17, 17, 0.055);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.bbs-smart-prep-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--bbs-red);
+}
+
+.bbs-smart-prep-icon {
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bbs-smart-prep-card strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 850;
+  color: var(--bbs-text);
+}
+
+.bbs-smart-prep-card span {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--bbs-text-secondary);
+}
+
+/* =========================================================
+   7. APJ ABDUL KALAM QUOTE BANNER (SHARED)
+   ========================================================= */
+
+.bbs-quote-section {
+  position: relative;
+  z-index: 2;
+  padding: 2px 0 20px;
+}
+
+.bbs-quote-banner {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 80% 35%, rgba(230, 0, 18, 0.36), transparent 45%),
+    radial-gradient(circle at 22% 85%, rgba(181, 0, 11, 0.34), transparent 42%),
+    linear-gradient(125deg, #111111 0%, #1a0709 55%, #111111 100%);
+  min-height: 148px;
+  padding: 14px 28px;
+  display: grid;
+  grid-template-columns: 175px 1fr 205px;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 0 18px 42px rgba(17, 17, 17, 0.22);
+}
+
+.bbs-quote-curve {
+  position: absolute;
+  right: -40px;
+  bottom: -48px;
+  width: 460px;
+  height: 110px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, transparent, #e60012 45%, #b5000b 100%);
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+.bbs-quote-kalam-wrap {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  align-self: flex-end;
+  margin-bottom: -14px;
+}
+
+.bbs-quote-kalam-img {
+  width: 162px;
+  height: 156px;
+  object-fit: cover;
+  object-position: center 14%;
+  display: block;
+  -webkit-mask-image: radial-gradient(ellipse 68% 82% at 48% 58%, #000 50%, transparent 94%);
+  mask-image: radial-gradient(ellipse 68% 82% at 48% 58%, #000 50%, transparent 94%);
+}
+
+.bbs-quote-center {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 4px 10px;
+}
+
+.bbs-quote-center p {
+  font-size: clamp(16px, 2vw, 21px);
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #ffffff;
+}
+
+.bbs-quote-mark-inline {
+  color: #e60012;
+  font-family: Georgia, serif;
+  font-size: 28px;
+  font-weight: 900;
+  line-height: 0;
+  vertical-align: -3px;
+  margin: 0 5px;
+}
+
+.bbs-quote-author {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 7px 22px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #e60012, #b5000b);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  box-shadow: 0 8px 20px rgba(230, 0, 18, 0.35);
+}
+
+.bbs-quote-books-wrap {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bbs-quote-books-img {
+  width: 195px;
+  height: auto;
+  max-height: 145px;
+  object-fit: contain;
+  display: block;
+  mix-blend-mode: lighten;
+  border-radius: 10px;
+  -webkit-mask-image: radial-gradient(ellipse 84% 84% at 50% 50%, #000 58%, transparent 96%);
+  mask-image: radial-gradient(ellipse 84% 84% at 50% 50%, #000 58%, transparent 96%);
+}
+
+/* =========================================================
+   8. RESPONSIVE & REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .bbs-page * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@media (max-width: 1120px) {
+  .bbs-res-grid,
+  .bbs-quick-strip,
+  .bbs-accent-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bbs-smart-prep-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .bbs-accent-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .bbs-subhero {
+    padding: 14px 0 10px;
+  }
+
+  .bbs-subhero-grid {
+    grid-template-columns: minmax(0, 1.16fr) minmax(0, 0.84fr);
+    align-items: center;
+    text-align: left;
+    gap: 10px;
+  }
+
+  .bbs-subhero-grid > div {
+    min-width: 0;
+  }
+
+  .bbs-subhero-subtitle {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .bbs-subhero-pills {
+    justify-content: flex-start;
+  }
+
+  .bbs-subhero-visual {
+    justify-content: flex-end;
+    align-items: flex-end;
+    min-height: 125px;
+  }
+
+  .bbs-hero-cap-img {
+    max-width: 210px;
+    max-height: 168px;
+    margin-right: 0;
+    margin-bottom: -8px;
+  }
+
+  .bbs-subject-visual-box {
+    width: 100%;
+    max-width: 205px;
+    margin-right: 0;
+    margin-bottom: -6px;
+  }
+
+  .bbs-subhero-building {
+    top: 0;
+    right: 10%;
+    width: 240px;
+    max-width: 56vw;
+    transform: none;
+    opacity: 0.62;
+  }
+
+  .bbs-subhero-curve-left {
+    bottom: -10px;
+    left: -4px;
+    width: 90px;
+    height: 68px;
+    opacity: 0.88;
+  }
+
+  .bbs-subhero-curve-right {
+    width: 160px;
+    opacity: 0.88;
+  }
+
+  .bbs-page::before,
+  .bbs-page::after {
+    width: 115px;
+    height: 125px;
+    opacity: 0.86;
+  }
+
+  .bbs-quote-banner {
+    grid-template-columns: 110px 1fr 110px;
+    text-align: center;
+    min-height: 132px;
+    padding: 14px 18px;
+    gap: 14px;
+  }
+
+  .bbs-quote-kalam-wrap {
+    margin-bottom: -14px;
+    align-self: flex-end;
+  }
+
+  .bbs-quote-kalam-img {
+    width: 108px;
+    height: 120px;
+  }
+
+  .bbs-quote-books-img {
+    width: 108px;
+  }
+}
+
+@media (max-width: 640px) {
+  .bbs-wrap {
+    width: calc(100% - 20px);
+  }
+
+  .bbs-page {
+    padding-bottom: 24px;
+  }
+
+  .bbs-page::before,
+  .bbs-page::after {
+    width: 96px;
+    height: 104px;
+    opacity: 0.88;
+  }
+
+  .bbs-subhero {
+    padding: 14px 0 8px;
+  }
+
+  .bbs-subhero-curve-left {
+    bottom: -8px;
+    left: -4px;
+    width: 72px;
+    height: 54px;
+    opacity: 0.86;
+  }
+
+  .bbs-subhero-curve-right {
+    width: 135px;
+    opacity: 0.88;
+  }
+
+  .bbs-subhero-building {
+    top: 0;
+    right: 8%;
+    width: 205px;
+    max-width: 56vw;
+    opacity: 0.62;
+  }
+
+  .bbs-subhero-grid {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    gap: 6px;
+  }
+
+  .bbs-back-pill {
+    padding: 4px 10px;
+    font-size: 10px;
+    margin-bottom: 5px;
+  }
+
+  .bbs-subhero-badge {
+    padding: 4px 11px;
+    font-size: 9.5px;
+    gap: 5px;
+  }
+
+  .bbs-subhero-badge svg {
+    width: 11px;
+    height: 11px;
+  }
+
+  .bbs-subhero-title {
+    margin-top: 6px;
+    font-size: clamp(20px, 5.8vw, 25px);
+    line-height: 1.06;
+    letter-spacing: -0.6px;
+  }
+
+  .bbs-subhero-title .bbs-red-underline::after {
+    bottom: -6px;
+    height: 8px;
+  }
+
+  .bbs-subhero-subtitle {
+    margin-top: 7px;
+    font-size: 10.2px;
+    line-height: 1.38;
+  }
+
+  .bbs-subhero-pills {
+    margin-top: 8px;
+    gap: 4px;
+  }
+
+  .bbs-subhero-pill {
+    padding: 4px 7px;
+    border-radius: 7px;
+    font-size: 9px;
+    gap: 4px;
+  }
+
+  .bbs-subhero-pill svg {
+    width: 11px;
+    height: 11px;
+  }
+
+  .bbs-subhero-visual {
+    min-height: 118px;
+  }
+
+  .bbs-hero-cap-img {
+    max-width: 175px;
+    max-height: 145px;
+    margin-bottom: -8px;
+  }
+
+  .bbs-subject-visual-box {
+    max-width: 172px;
+    margin-bottom: -6px;
+  }
+
+  .bbs-book-divider {
+    margin: 8px auto 0;
+    gap: 10px;
+    width: min(360px, 86%);
+  }
+
+  .bbs-book-divider svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .bbs-cards-section {
+    padding: 10px 0 14px;
+  }
+
+  .bbs-accent-grid-3,
+  .bbs-accent-grid-2,
+  .bbs-accent-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .bbs-accent-card {
+    padding: 10px 8px 10px 9px;
+    gap: 8px;
+    border-radius: 13px;
+    border-left-width: 3.5px;
+    min-width: 0;
+  }
+
+  .bbs-accent-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+  }
+
+  .bbs-accent-icon svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .bbs-accent-label {
+    font-size: 8.2px;
+  }
+
+  .bbs-accent-body h3 {
+    font-size: 12.5px;
+    line-height: 1.15;
+  }
+
+  .bbs-accent-body h4 {
+    font-size: 10px;
+  }
+
+  .bbs-accent-body p {
+    margin-top: 2px;
+    font-size: 9.2px;
+    line-height: 1.28;
+  }
+
+  .bbs-accent-arrow {
+    width: 22px;
+    height: 22px;
+  }
+
+  .bbs-accent-arrow svg {
+    width: 11px;
+    height: 11px;
+  }
+
+  .bbs-res-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .bbs-res-card {
+    padding: 12px 10px;
+    border-radius: 14px;
+    min-width: 0;
+  }
+
+  .bbs-res-head {
+    gap: 6px;
+  }
+
+  .bbs-res-head-left {
+    gap: 7px;
+  }
+
+  .bbs-res-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+  }
+
+  .bbs-res-icon svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .bbs-res-head-text h3 {
+    font-size: 12.5px;
+  }
+
+  .bbs-res-head-text span {
+    font-size: 9.2px;
+  }
+
+  .bbs-res-count {
+    min-width: 24px;
+    height: 22px;
+    padding: 0 6px;
+    font-size: 10px;
+  }
+
+  .bbs-res-desc {
+    margin-top: 8px;
+    font-size: 10px;
+    line-height: 1.35;
+  }
+
+  .bbs-res-btn {
+    margin-top: 10px;
+    padding: 7px 14px;
+    font-size: 11px;
+  }
+
+  .bbs-tip-section {
+    padding: 2px 0 14px;
+  }
+
+  .bbs-dark-tip-banner {
+    flex-direction: row;
+    text-align: left;
+    padding: 12px 14px;
+    gap: 12px;
+    border-radius: 14px;
+  }
+
+  .bbs-dark-tip-banner::after {
+    width: 65px;
+    right: -25px;
+  }
+
+  .bbs-dark-tip-visual svg,
+  .bbs-dark-tip-visual img {
+    width: 34px;
+    height: 34px;
+  }
+
+  .bbs-tip-badge {
+    font-size: 9px;
+    padding: 3px 10px;
+    margin-bottom: 4px;
+  }
+
+  .bbs-dark-tip-content h3 {
+    font-size: 14px;
+  }
+
+  .bbs-dark-tip-content p {
+    font-size: 10.5px;
+  }
+
+  .bbs-quick-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 2px 0 14px;
+  }
+
+  .bbs-quick-pill {
+    padding: 9px 9px;
+    gap: 7px;
+    border-radius: 12px;
+    min-width: 0;
+  }
+
+  .bbs-quick-pill-left {
+    gap: 7px;
+  }
+
+  .bbs-quick-pill-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+  }
+
+  .bbs-quick-pill-icon svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  .bbs-quick-pill-text strong {
+    font-size: 10.8px;
+  }
+
+  .bbs-quick-pill-text span {
+    font-size: 8.8px;
+  }
+
+  .bbs-quick-pill-arrow {
+    width: 21px;
+    height: 21px;
+  }
+
+  .bbs-smart-prep-section {
+    padding: 2px 0 14px;
+  }
+
+  .bbs-smart-prep-head {
+    margin-bottom: 10px;
+  }
+
+  .bbs-smart-prep-pill-row {
+    gap: 8px;
+    margin-bottom: 5px;
+  }
+
+  .bbs-smart-prep-line {
+    width: 48px;
+  }
+
+  .bbs-smart-prep-pill {
+    padding: 3px 12px;
+    font-size: 9.5px;
+  }
+
+  .bbs-smart-prep-head h2 {
+    font-size: clamp(17.5px, 5vw, 22px);
+    line-height: 1.15;
+  }
+
+  .bbs-smart-prep-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .bbs-smart-prep-card {
+    padding: 10px 5px;
+    border-radius: 12px;
+    min-width: 0;
+  }
+
+  .bbs-smart-prep-icon {
+    width: 34px;
+    height: 34px;
+    margin-bottom: 5px;
+  }
+
+  .bbs-smart-prep-icon svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .bbs-smart-prep-card strong {
+    font-size: 10.5px;
+    line-height: 1.18;
+  }
+
+  .bbs-smart-prep-card span {
+    font-size: 8.6px;
+    line-height: 1.18;
+  }
+
+  .bbs-quote-section {
+    padding: 0 0 16px;
+  }
+
+  .bbs-quote-banner {
+    grid-template-columns: 92px 1fr;
+    text-align: center;
+    min-height: 114px;
+    padding: 12px 12px;
+    border-radius: 16px;
+    gap: 10px;
+  }
+
+  .bbs-quote-curve {
+    width: 240px;
+    height: 75px;
+    right: -30px;
+    bottom: -30px;
+  }
+
+  .bbs-quote-kalam-wrap {
+    margin-bottom: -12px;
+    align-self: flex-end;
+  }
+
+  .bbs-quote-kalam-img {
+    width: 92px;
+    height: 104px;
+  }
+
+  .bbs-quote-center {
+    padding: 2px 2px;
+  }
+
+  .bbs-quote-center p {
+    font-size: 11.5px;
+    line-height: 1.38;
+  }
+
+  .bbs-quote-mark-inline {
+    font-size: 18px;
+    margin: 0 3px;
+  }
+
+  .bbs-quote-author {
+    margin-top: 8px;
+    padding: 4px 12px;
+    font-size: 10px;
+  }
+
+  .bbs-quote-books-wrap {
+    position: absolute;
+    right: -6px;
+    bottom: -4px;
+    opacity: 0.28;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .bbs-quote-books-img {
+    width: 78px;
+    max-height: 62px;
+  }
+}
+
+@media (max-width: 375px) {
+  .bbs-wrap {
+    width: calc(100% - 16px);
+  }
+
+  .bbs-subhero-title {
+    font-size: 18.5px;
+  }
+
+  .bbs-subhero-subtitle {
+    font-size: 9.6px;
+  }
+
+  .bbs-hero-cap-img {
+    max-width: 145px;
+  }
+
+  .bbs-subject-visual-box {
+    max-width: 145px;
+  }
+
+  .bbs-accent-grid-3,
+  .bbs-accent-grid-2,
+  .bbs-accent-grid-4,
+  .bbs-res-grid,
+  .bbs-quick-strip {
+    gap: 7px;
+  }
+
+  .bbs-accent-card {
+    padding: 9px 6px 9px 7px;
+    gap: 6px;
+  }
+
+  .bbs-accent-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .bbs-accent-icon svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .bbs-accent-body h3 {
+    font-size: 11.2px;
+  }
+
+  .bbs-accent-body p {
+    font-size: 8.5px;
+  }
+
+  .bbs-accent-arrow {
+    width: 19px;
+    height: 19px;
+  }
+
+  .bbs-smart-prep-grid {
+    gap: 6px;
+  }
+
+  .bbs-smart-prep-card strong {
+    font-size: 9.8px;
+  }
+
+  .bbs-smart-prep-card span {
+    font-size: 8px;
+  }
+
+  .bbs-quote-banner {
+    grid-template-columns: 80px 1fr;
+    padding: 10px 10px;
+    gap: 8px;
+  }
+
+  .bbs-quote-kalam-wrap {
+    margin-bottom: -10px;
+  }
+
+  .bbs-quote-kalam-img {
+    width: 80px;
+    height: 92px;
+  }
+
+  .bbs-quote-center p {
+    font-size: 10.8px;
+  }
+
+  .bbs-quote-author {
+    font-size: 9.2px;
+    padding: 4px 10px;
+  }
+}

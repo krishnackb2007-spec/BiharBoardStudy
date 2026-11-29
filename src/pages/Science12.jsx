@@ -1,5 +1,8 @@
 import { useNavigate } from "react-router-dom";
-import "./Science12.css";
+import { SubjectIcon, UiIcon } from "../components/SubjectIcons";
+import SubjectHeroVisual from "../components/SubjectHeroVisual";
+import SmartPrepSection from "../components/SmartPrepSection";
+import KalamQuoteBanner from "../components/KalamQuoteBanner";
 
 function Science12() {
   const navigate = useNavigate();
@@ -8,259 +11,128 @@ function Science12() {
     navigate(`/class-12/science/${subject.toLowerCase()}`);
   };
 
+  const subjects = [
+    {
+      name: "Physics",
+      slug: "physics",
+      description:
+        "Physics ke important chapters, questions aur exam preparation resources.",
+    },
+    {
+      name: "Chemistry",
+      slug: "chemistry",
+      description:
+        "Chemistry ke important questions, papers aur study resources.",
+    },
+    {
+      name: "Mathematics",
+      slug: "mathematics",
+      description:
+        "Mathematics ke important questions, PYQ aur exam preparation resources.",
+    },
+    {
+      name: "Biology",
+      slug: "biology",
+      description:
+        "Biology ke important chapters, questions aur study resources.",
+    },
+  ];
+
   return (
-    <div className="science12-page">
+    <main className="bbs-page">
+      {/* ================= HERO ================= */}
+      <section className="bbs-subhero">
+        <div className="bbs-subhero-curve-left" aria-hidden="true" />
+        <div className="bbs-subhero-curve-right" aria-hidden="true" />
+        <img
+          src="/images/bseb-building.jpg"
+          alt=""
+          aria-hidden="true"
+          className="bbs-subhero-building"
+        />
 
-      {/* ================= HEADER ================= */}
-      <section className="science12-header">
+        <div className="bbs-wrap">
+          <div className="bbs-subhero-grid">
+            <div>
+              <button
+                type="button"
+                className="bbs-back-pill"
+                onClick={() => navigate("/class-12")}
+              >
+                ← Back to Class 12
+              </button>
 
-        <button
-          className="science12-back"
-          onClick={() => navigate("/class-12")}
-        >
-          ← Back to Class 12
-        </button>
+              <div>
+                <span className="bbs-subhero-badge">
+                  <UiIcon name="graduation" size={14} color="#FFFFFF" />
+                  <span>CLASS 12 • SCIENCE SUBJECTS</span>
+                </span>
+              </div>
 
-        <div className="science12-badge">
-          🔬 BIHAR BOARD • CLASS 12 • SCIENCE
+              <h1 className="bbs-subhero-title">
+                Choose Your{" "}
+                <span className="bbs-red-underline">Subject</span>
+              </h1>
+
+              <p className="bbs-subhero-subtitle">
+                Apna Science subject select karo aur complete exam preparation
+                resources access karo.
+              </p>
+            </div>
+
+            <div className="bbs-subhero-visual">
+              <SubjectHeroVisual variant="class12" />
+            </div>
+          </div>
+
+          <div className="bbs-book-divider" aria-hidden="true">
+            <span />
+            <UiIcon name="book" size={22} color="#E60012" />
+            <span />
+          </div>
         </div>
-
-        <h1>
-          Science <span>Stream</span>
-        </h1>
-
-        <p>
-          Class 12 Science students ke liye Physics, Chemistry,
-          Mathematics aur Biology ke complete study resources.
-        </p>
-
       </section>
 
+      {/* ================= SUBJECT CARDS ================= */}
+      <section className="bbs-cards-section">
+        <div className="bbs-wrap">
+          <div className="bbs-accent-grid-3">
+            {subjects.map((sub) => (
+              <div
+                key={sub.name}
+                className="bbs-accent-card"
+                onClick={() => openSubject(sub.name)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    openSubject(sub.name);
+                  }
+                }}
+              >
+                <div className="bbs-accent-icon">
+                  <SubjectIcon name={sub.slug} size={46} />
+                </div>
 
-      {/* ================= SUBJECTS ================= */}
-      <section className="science12-subject-section">
+                <div className="bbs-accent-body">
+                  <h3>{sub.name}</h3>
+                  <p>{sub.description}</p>
+                </div>
 
-        <div className="science12-section-heading">
-
-          <h2>
-            Choose Your Subject
-          </h2>
-
-          <p>
-            Apna subject select karke exam preparation start karein.
-          </p>
-
+                <div className="bbs-accent-arrow" aria-hidden="true">
+                  <UiIcon name="arrowRight" size={16} />
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
-
-
-        <div className="science12-subject-grid">
-
-
-          {/* ================= PHYSICS ================= */}
-          <div
-            className="science12-subject-card physics-card"
-            onClick={() => openSubject("Physics")}
-          >
-
-            <div className="science12-subject-icon">
-              ⚛️
-            </div>
-
-            <div className="science12-subject-content">
-
-              <span>
-                SCIENCE • CLASS 12
-              </span>
-
-              <h3>
-                Physics
-              </h3>
-
-              <p>
-                Physics ke important chapters,
-                questions aur exam preparation resources.
-              </p>
-
-            </div>
-
-            <div className="science12-arrow">
-              Explore →
-            </div>
-
-          </div>
-
-
-          {/* ================= CHEMISTRY ================= */}
-          <div
-            className="science12-subject-card chemistry-card"
-            onClick={() => openSubject("Chemistry")}
-          >
-
-            <div className="science12-subject-icon">
-              🧪
-            </div>
-
-            <div className="science12-subject-content">
-
-              <span>
-                SCIENCE • CLASS 12
-              </span>
-
-              <h3>
-                Chemistry
-              </h3>
-
-              <p>
-                Chemistry ke important questions,
-                papers aur study resources.
-              </p>
-
-            </div>
-
-            <div className="science12-arrow">
-              Explore →
-            </div>
-
-          </div>
-
-
-          {/* ================= MATHEMATICS ================= */}
-          <div
-            className="science12-subject-card mathematics-card"
-            onClick={() => openSubject("Mathematics")}
-          >
-
-            <div className="science12-subject-icon">
-              📐
-            </div>
-
-            <div className="science12-subject-content">
-
-              <span>
-                SCIENCE • CLASS 12
-              </span>
-
-              <h3>
-                Mathematics
-              </h3>
-
-              <p>
-                Mathematics ke important questions,
-                PYQ aur exam preparation resources.
-              </p>
-
-            </div>
-
-            <div className="science12-arrow">
-              Explore →
-            </div>
-
-          </div>
-
-
-          {/* ================= BIOLOGY ================= */}
-          <div
-            className="science12-subject-card biology-card"
-            onClick={() => openSubject("Biology")}
-          >
-
-            <div className="science12-subject-icon">
-              🌱
-            </div>
-
-            <div className="science12-subject-content">
-
-              <span>
-                SCIENCE • CLASS 12
-              </span>
-
-              <h3>
-                Biology
-              </h3>
-
-              <p>
-                Biology ke important chapters,
-                questions aur study resources.
-              </p>
-
-            </div>
-
-            <div className="science12-arrow">
-              Explore →
-            </div>
-
-          </div>
-
-
-        </div>
-
       </section>
 
+      <SmartPrepSection />
 
-      {/* ================= RESOURCES ================= */}
-      <section className="science12-resource-info">
-
-        <div className="science12-resource-header">
-
-          <div className="science12-resource-icon">
-            📚
-          </div>
-
-          <div>
-            <h2>
-              Complete Science Resources
-            </h2>
-
-            <p>
-              Har subject ke liye Bihar Board exam preparation material.
-            </p>
-          </div>
-
-        </div>
-
-
-        <div className="science12-resource-grid">
-
-          <div className="science12-resource-card">
-            <strong>10</strong>
-            <span>Years PYQ</span>
-          </div>
-
-          <div className="science12-resource-card">
-            <strong>5</strong>
-            <span>Model Papers</span>
-          </div>
-
-          <div className="science12-resource-card">
-            <strong>200</strong>
-            <span>Objective Questions</span>
-          </div>
-
-          <div className="science12-resource-card">
-            <strong>50</strong>
-            <span>Subjective Questions</span>
-          </div>
-
-        </div>
-
-      </section>
-
-
-      {/* ================= NOTE ================= */}
-      <section className="science12-note">
-
-        <span>
-          💡
-        </span>
-
-        <p>
-          Physics, Chemistry, Mathematics ya Biology select karein
-          aur apni Class 12 Science preparation start karein.
-        </p>
-
-      </section>
-
-    </div>
+      <KalamQuoteBanner />
+    </main>
   );
 }
 

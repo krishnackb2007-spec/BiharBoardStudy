@@ -1,6 +1,6 @@
 /* =========================================================
-   AUTH PAGE (STANDALONE /login & /signup) STYLES
-========================================================= */
+   AUTH PAGE (STANDALONE /login) STYLES — RED + WHITE + BLACK
+   ========================================================= */
 
 .auth-page-container {
   min-height: calc(100vh - 80px);
@@ -8,19 +8,18 @@
   align-items: center;
   justify-content: center;
   padding: 40px 20px;
-  background: linear-gradient(135deg, #f0f7ff 0%, #ffffff 50%, #f8fafc 100%);
+  background: var(--bbs-soft);
 }
 
 .auth-page-card {
   width: 100%;
   max-width: 480px;
-  background: #ffffff;
-  border-radius: 24px;
-  border: 1px solid #e2e8f0;
-  box-shadow:
-    0 20px 45px -15px rgba(37, 99, 235, 0.1),
-    0 4px 12px rgba(0, 0, 0, 0.04);
-  padding: 36px 32px;
+  background: var(--bbs-card-bg);
+  color: var(--bbs-text);
+  border-radius: 22px;
+  border: 1px solid var(--bbs-border);
+  box-shadow: var(--bbs-shadow);
+  padding: 34px 30px;
   text-align: center;
 }
 
@@ -49,12 +48,13 @@
   align-items: center;
   gap: 6px;
   font-size: 13px;
-  font-weight: 600;
-  color: #64748b;
+  font-weight: 700;
+  color: var(--bbs-text-secondary);
   margin-bottom: 20px;
+  text-decoration: none;
   transition: color 0.15s;
 }
 
 .back-to-home-link:hover {
-  color: #2563eb;
+  color: #e50914;
 }

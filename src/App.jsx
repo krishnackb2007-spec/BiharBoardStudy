@@ -13,6 +13,7 @@ import { useEffect } from "react";
 import { AuthProvider } from "./context/AuthContext";
 import AuthModal from "./components/AuthModal";
 import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
 
 import Home from "./pages/Home";
 import Class10 from "./pages/Class10";
@@ -33,6 +34,7 @@ import AuthPage from "./pages/AuthPage";
 
 import AdminDashboard from "./pages/AdminDashboard";
 import ProtectedRoute from "./components/ProtectedRoute";
+import "./styles/interactions.css";
 
 /* =====================================================
    SCROLL TO TOP ON EVERY PAGE
@@ -145,6 +147,7 @@ function UniversalNavigation() {
 
 function AppContent() {
   const location = useLocation();
+  const navigate = useNavigate();
 
   const isAdminRoute =
     location.pathname.startsWith("/admin");
@@ -302,19 +305,31 @@ function AppContent() {
         <Route
           path="/pyq"
           element={
-            <div
-              style={{
-                padding: "100px",
-                textAlign: "center",
-              }}
-            >
-              <h1>
-                Previous Year Questions
-              </h1>
-
-              <p>
-                PYQ page coming soon...
-              </p>
+            <div className="bbs-stub-page">
+              <div className="bbs-stub-card">
+                <span className="bbs-stub-badge">Bihar Board • PYQ</span>
+                <h1>Previous Year Questions</h1>
+                <p>
+                  Select Class 10 or Class 12 to browse subject-wise 10 Years
+                  Previous Year Question Papers.
+                </p>
+                <div className="bbs-stub-actions">
+                  <button
+                    type="button"
+                    className="bbs-stub-btn-primary"
+                    onClick={() => navigate("/class-10")}
+                  >
+                    Class 10 PYQ →
+                  </button>
+                  <button
+                    type="button"
+                    className="bbs-stub-btn-secondary"
+                    onClick={() => navigate("/class-12")}
+                  >
+                    Class 12 PYQ →
+                  </button>
+                </div>
+              </div>
             </div>
           }
         />
@@ -326,19 +341,31 @@ function AppContent() {
         <Route
           path="/notes"
           element={
-            <div
-              style={{
-                padding: "100px",
-                textAlign: "center",
-              }}
-            >
-              <h1>
-                Notes
-              </h1>
-
-              <p>
-                Notes page coming soon...
-              </p>
+            <div className="bbs-stub-page">
+              <div className="bbs-stub-card">
+                <span className="bbs-stub-badge">Bihar Board • Notes</span>
+                <h1>Notes</h1>
+                <p>
+                  Notes page coming soon. Explore Class 10 and Class 12 study
+                  materials below.
+                </p>
+                <div className="bbs-stub-actions">
+                  <button
+                    type="button"
+                    className="bbs-stub-btn-primary"
+                    onClick={() => navigate("/class-10")}
+                  >
+                    Explore Class 10 →
+                  </button>
+                  <button
+                    type="button"
+                    className="bbs-stub-btn-secondary"
+                    onClick={() => navigate("/class-12")}
+                  >
+                    Explore Class 12 →
+                  </button>
+                </div>
+              </div>
             </div>
           }
         />
@@ -350,19 +377,24 @@ function AppContent() {
         <Route
           path="/about"
           element={
-            <div
-              style={{
-                padding: "100px",
-                textAlign: "center",
-              }}
-            >
-              <h1>
-                About BiharBoardStudy
-              </h1>
-
-              <p>
-                About page coming soon...
-              </p>
+            <div className="bbs-stub-page">
+              <div className="bbs-stub-card">
+                <span className="bbs-stub-badge">BiharBoardStudy</span>
+                <h1>About BiharBoardStudy</h1>
+                <p>
+                  BiharBoardStudy is a student-first portal created &amp; managed
+                  by KRISHNA for Bihar Board Class 10 &amp; 12 exam preparation.
+                </p>
+                <div className="bbs-stub-actions">
+                  <button
+                    type="button"
+                    className="bbs-stub-btn-primary"
+                    onClick={() => navigate("/")}
+                  >
+                    Back to Home →
+                  </button>
+                </div>
+              </div>
             </div>
           }
         />
@@ -374,30 +406,27 @@ function AppContent() {
         <Route
           path="*"
           element={
-            <div
-              style={{
-                minHeight: "70vh",
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "center",
-                alignItems: "center",
-                textAlign: "center",
-                padding: "40px",
-              }}
-            >
-              <h1>404</h1>
-
-              <h2>
-                Page Not Found
-              </h2>
-
-              <p>
-                The page you are looking for does not exist.
-              </p>
+            <div className="bbs-stub-page">
+              <div className="bbs-stub-card">
+                <span className="bbs-stub-badge">404 Error</span>
+                <h1>Page Not Found</h1>
+                <p>The page you are looking for does not exist.</p>
+                <div className="bbs-stub-actions">
+                  <button
+                    type="button"
+                    className="bbs-stub-btn-primary"
+                    onClick={() => navigate("/")}
+                  >
+                    Go to Home →
+                  </button>
+                </div>
+              </div>
             </div>
           }
         />
       </Routes>
+
+      {!isAdminRoute && <Footer />}
     </>
   );
 }

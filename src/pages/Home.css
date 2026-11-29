@@ -1,0 +1,1391 @@
+/* =========================================================
+   BIHARBOARDSTUDY — HOMEPAGE REDESIGN (RED + WHITE + BLACK)
+   ========================================================= */
+
+.bbs-home {
+  --bbs-red: #e50914;
+  --bbs-red-dark: #b80008;
+  --bbs-black: #111111;
+  --bbs-dark: #171717;
+  --bbs-white: #ffffff;
+  --bbs-soft: #f7f7f7;
+  --bbs-gray-light: #eeeeee;
+  --bbs-text-gray: #666666;
+  --bbs-red-tint: #fff3f4;
+  --bbs-border: #e9e9e9;
+
+  width: 100%;
+  max-width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--bbs-white);
+  color: var(--bbs-black);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.bbs-home *,
+.bbs-home *::before,
+.bbs-home *::after {
+  box-sizing: border-box;
+}
+
+.bbs-container {
+  width: min(1240px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+/* =========================================================
+   1. HERO SECTION
+   ========================================================= */
+
+.bbs-hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #fafafa 0%, #ffffff 74%, #f7f7f7 100%);
+  padding: 20px 0 26px;
+}
+
+/* Subtle top-left curved wave */
+.bbs-hero-wave-left {
+  position: absolute;
+  top: -60px;
+  left: -120px;
+  width: 520px;
+  height: 360px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(229, 9, 20, 0.04) 0%, rgba(238, 238, 238, 0.35) 55%, transparent 72%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Right-side red & black diagonal decorative shapes */
+.bbs-hero-bg-shapes {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 44%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.bbs-hero-shape-black {
+  position: absolute;
+  top: -15%;
+  right: 12%;
+  width: 280px;
+  height: 135%;
+  background: linear-gradient(165deg, #1b1b1b 0%, #0d0d0d 75%);
+  transform: skewX(-24deg);
+  opacity: 0.94;
+}
+
+.bbs-hero-shape-red-main {
+  position: absolute;
+  top: -10%;
+  right: -6%;
+  width: 290px;
+  height: 130%;
+  background: linear-gradient(160deg, #e50914 0%, #b80008 100%);
+  transform: skewX(-24deg);
+}
+
+.bbs-hero-shape-red-stripe {
+  position: absolute;
+  bottom: -40px;
+  right: 18%;
+  width: 46px;
+  height: 240px;
+  background: linear-gradient(180deg, #e50914, #b80008);
+  transform: skewX(-24deg);
+  opacity: 0.9;
+}
+
+/* BSEB Patna Building Watermark Backdrop */
+.bbs-hero-building {
+  position: absolute;
+  top: 6px;
+  right: 22%;
+  width: 560px;
+  max-width: 46vw;
+  height: auto;
+  opacity: 0.68;
+  pointer-events: none;
+  z-index: 1;
+  -webkit-mask-image: radial-gradient(ellipse 76% 78% at 50% 48%, #000 45%, transparent 96%);
+  mask-image: radial-gradient(ellipse 76% 78% at 50% 48%, #000 45%, transparent 96%);
+}
+
+.bbs-hero-inner {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: 0.98fr 1.18fr 0.72fr;
+  grid-template-rows: auto auto;
+  grid-template-areas:
+    "head center student"
+    "meta center student";
+  align-items: start;
+  column-gap: 18px;
+  row-gap: 12px;
+  min-height: 318px;
+}
+
+/* ================= HERO LEFT ================= */
+
+.bbs-hero-head {
+  grid-area: head;
+  position: relative;
+  z-index: 4;
+  padding-top: 2px;
+}
+
+.bbs-hero-meta {
+  grid-area: meta;
+  position: relative;
+  z-index: 4;
+}
+
+.bbs-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 15px;
+  background: var(--bbs-white);
+  border: 1px solid #e6e6e6;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--bbs-red);
+  box-shadow: 0 4px 14px rgba(17, 17, 17, 0.06);
+}
+
+.bbs-hero-badge span {
+  color: var(--bbs-black);
+  font-weight: 700;
+}
+
+.bbs-hero-title {
+  margin-top: 12px;
+  font-size: clamp(28px, 3vw, 41px);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -1.1px;
+  color: var(--bbs-black);
+}
+
+.bbs-hero-highlight-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.bbs-hero-highlight {
+  display: inline-block;
+  padding: 5px 16px 7px 14px;
+  background: linear-gradient(135deg, #e50914 0%, #b80008 100%);
+  color: #ffffff;
+  font-style: italic;
+  font-weight: 900;
+  font-size: clamp(22px, 2.4vw, 34px);
+  line-height: 1.1;
+  letter-spacing: -0.7px;
+  white-space: nowrap;
+  transform: skewX(-10deg);
+  border-radius: 6px;
+  box-shadow: 0 10px 24px rgba(229, 9, 20, 0.25);
+}
+
+.bbs-hero-highlight > span {
+  display: inline-block;
+  transform: skewX(10deg);
+}
+
+.bbs-hero-slashes {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  height: 44px;
+}
+
+.bbs-hero-slashes i {
+  display: block;
+  width: 5px;
+  height: 36px;
+  background: #e50914;
+  transform: skewX(-18deg);
+  border-radius: 2px;
+  opacity: 0.85;
+}
+
+.bbs-hero-slashes i:nth-child(2) {
+  opacity: 0.55;
+  height: 30px;
+}
+
+.bbs-hero-slashes i:nth-child(3) {
+  opacity: 0.28;
+  height: 24px;
+}
+
+.bbs-hero-desc {
+  margin-top: 16px;
+  max-width: 470px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: #333333;
+  font-weight: 500;
+}
+
+.bbs-hero-credit {
+  margin-top: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #333333;
+  font-weight: 600;
+}
+
+.bbs-hero-credit strong {
+  color: var(--bbs-red);
+  font-weight: 900;
+  letter-spacing: 0.4px;
+}
+
+.bbs-verified-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--bbs-red);
+  color: #ffffff;
+}
+
+.bbs-hero-pills {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.bbs-hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: var(--bbs-white);
+  border: 1px solid #e2e2e2;
+  border-radius: 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--bbs-black);
+  white-space: nowrap;
+  box-shadow: 0 3px 10px rgba(17, 17, 17, 0.04);
+}
+
+/* ================= CHOOSE YOUR CLASS PANEL (HERO CENTER-BOTTOM) ================= */
+
+.bbs-choose-panel {
+  grid-area: center;
+  align-self: end;
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  max-width: 530px;
+  padding: 15px 16px 16px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid #e8e8e8;
+  border-radius: 16px;
+  box-shadow: 0 18px 42px rgba(17, 17, 17, 0.11);
+  backdrop-filter: blur(8px);
+}
+
+.bbs-choose-header {
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.bbs-choose-title {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--bbs-black);
+  letter-spacing: -0.4px;
+}
+
+.bbs-choose-header p {
+  margin-top: 3px;
+  font-size: 12.5px;
+  color: var(--bbs-text-gray);
+  font-weight: 500;
+}
+
+.bbs-class-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.bbs-class-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  cursor: pointer;
+  color: #ffffff;
+  border: 1px solid transparent;
+  overflow: hidden;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.bbs-class-card:hover {
+  transform: translateY(-4px);
+}
+
+.bbs-class-card:active {
+  transform: scale(0.985);
+}
+
+.bbs-class-card--ten {
+  background: linear-gradient(135deg, #e50914 0%, #b80008 100%);
+  box-shadow: 0 12px 26px rgba(229, 9, 20, 0.28);
+}
+
+.bbs-class-card--ten:hover {
+  box-shadow: 0 16px 32px rgba(229, 9, 20, 0.36);
+}
+
+.bbs-class-card--twelve {
+  background: linear-gradient(135deg, #252525 0%, #111111 100%);
+  border-color: #2f2f2f;
+  box-shadow: 0 12px 26px rgba(17, 17, 17, 0.24);
+}
+
+.bbs-class-card--twelve:hover {
+  box-shadow: 0 16px 32px rgba(17, 17, 17, 0.34);
+}
+
+.bbs-class-card-left {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+}
+
+.bbs-class-icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #ffffff;
+}
+
+.bbs-class-info h3 {
+  font-size: 19px;
+  font-weight: 850;
+  line-height: 1.15;
+  color: #ffffff;
+}
+
+.bbs-class-info p {
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 500;
+}
+
+.bbs-class-arrow-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: #ffffff;
+  color: #111111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-weight: 900;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.bbs-class-card--ten .bbs-class-arrow-btn {
+  color: #e50914;
+}
+
+.bbs-class-card:hover .bbs-class-arrow-btn {
+  transform: translateX(3px);
+}
+
+/* ================= HERO RIGHT STUDENT ================= */
+
+.bbs-hero-right {
+  grid-area: student;
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  align-self: stretch;
+  min-height: 315px;
+}
+
+.bbs-hero-student-img {
+  width: 100%;
+  max-width: 315px;
+  height: auto;
+  max-height: 350px;
+  object-fit: contain;
+  object-position: bottom center;
+  display: block;
+  margin-bottom: -26px;
+  filter: drop-shadow(0 16px 24px rgba(17, 17, 17, 0.25));
+  transition: transform 0.35s ease;
+}
+
+.bbs-hero-student-img:hover {
+  transform: translateY(-4px);
+}
+
+/* =========================================================
+   2. DARK STATISTICS BAR
+   ========================================================= */
+
+.bbs-stats-section {
+  position: relative;
+  z-index: 6;
+  margin-top: -10px;
+  padding: 0 0 26px;
+}
+
+.bbs-stats-bar {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #1b1b1b 0%, #111111 100%);
+  border-radius: 14px;
+  padding: 18px 34px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: center;
+  box-shadow: 0 14px 32px rgba(17, 17, 17, 0.18);
+}
+
+/* Red angled side accents matching screenshot */
+.bbs-stats-bar::before,
+.bbs-stats-bar::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 24px;
+  background: linear-gradient(180deg, #e50914, #b80008);
+}
+
+.bbs-stats-bar::before {
+  left: -8px;
+  transform: skewX(-16deg);
+}
+
+.bbs-stats-bar::after {
+  right: -8px;
+  transform: skewX(-16deg);
+}
+
+.bbs-stat-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 6px 14px;
+}
+
+.bbs-stat-item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 12%;
+  height: 76%;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.bbs-stat-icon {
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.bbs-stat-text strong {
+  display: block;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 850;
+  line-height: 1.15;
+}
+
+.bbs-stat-text span {
+  display: block;
+  margin-top: 2px;
+  color: #c8c8c8;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* =========================================================
+   3. POPULAR SUBJECTS (CLASS 10 & CLASS 12 PANELS)
+   ========================================================= */
+
+.bbs-subjects-wrapper {
+  padding: 6px 0 28px;
+}
+
+.bbs-subjects-panels {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.bbs-subject-panel {
+  background: var(--bbs-white);
+  border: 1px solid var(--bbs-gray-light);
+  border-radius: 18px;
+  padding: 18px 18px 20px;
+  box-shadow: 0 10px 28px rgba(17, 17, 17, 0.05);
+}
+
+.bbs-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.bbs-panel-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 17px;
+  font-weight: 850;
+  color: var(--bbs-black);
+}
+
+.bbs-panel-title .red {
+  color: var(--bbs-red);
+}
+
+.bbs-view-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: none;
+  background: transparent;
+  color: var(--bbs-red);
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.18s ease, color 0.18s ease;
+}
+
+.bbs-view-all:hover {
+  color: var(--bbs-red-dark);
+  transform: translateX(3px);
+}
+
+.bbs-subject-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 9px;
+}
+
+.bbs-subject-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #fff3f3;
+  border: 1px solid #f7e1e1;
+  border-radius: 14px;
+  padding: 12px 6px 11px;
+  cursor: pointer;
+  text-align: center;
+  min-height: 98px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.bbs-subject-tile:hover {
+  transform: translateY(-4px);
+  border-color: var(--bbs-red);
+  background: #ffffff;
+  box-shadow: 0 10px 20px rgba(229, 9, 20, 0.12);
+}
+
+.bbs-subject-glyph {
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 7px;
+}
+
+.bbs-subject-tile h3 {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--bbs-black);
+  line-height: 1.22;
+}
+
+/* =========================================================
+   4. WHY CHOOSE BIHARBOARDSTUDY
+   ========================================================= */
+
+.bbs-why-section {
+  padding: 6px 0 30px;
+}
+
+.bbs-why-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.bbs-why-line {
+  width: 68px;
+  height: 2.5px;
+  background: var(--bbs-red);
+  border-radius: 4px;
+}
+
+.bbs-why-heading h2 {
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--bbs-black);
+  text-align: center;
+  letter-spacing: -0.3px;
+}
+
+.bbs-why-heading h2 .red-italic {
+  color: var(--bbs-red);
+  font-style: italic;
+}
+
+.bbs-why-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+}
+
+.bbs-why-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 13px;
+  background: var(--bbs-white);
+  border: 1px solid #ececec;
+  border-radius: 14px;
+  box-shadow: 0 7px 20px rgba(17, 17, 17, 0.05);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bbs-why-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(229, 9, 20, 0.4);
+  box-shadow: 0 12px 24px rgba(17, 17, 17, 0.08);
+}
+
+.bbs-why-icon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.bbs-why-text strong {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--bbs-black);
+  line-height: 1.2;
+}
+
+.bbs-why-text span {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--bbs-text-gray);
+  font-weight: 500;
+}
+
+/* =========================================================
+   7. DARK THEME OVERRIDE (FOR THEME TOGGLE)
+   ========================================================= */
+
+:root[data-bbs-theme="dark"] .bbs-home {
+  --bbs-white: #181818;
+  --bbs-soft: #111111;
+  --bbs-black: #ffffff;
+  --bbs-gray-light: #2a2a2a;
+  --bbs-text-gray: #b5b5b5;
+  background: #111111;
+}
+
+:root[data-bbs-theme="dark"] .bbs-hero {
+  background: linear-gradient(180deg, #151515 0%, #111111 100%);
+}
+
+:root[data-bbs-theme="dark"] .bbs-hero-badge,
+:root[data-bbs-theme="dark"] .bbs-hero-pill,
+:root[data-bbs-theme="dark"] .bbs-why-card {
+  background: #1e1e1e;
+  border-color: #2e2e2e;
+}
+
+:root[data-bbs-theme="dark"] .bbs-hero-pill span,
+:root[data-bbs-theme="dark"] .bbs-hero-badge span,
+:root[data-bbs-theme="dark"] .bbs-hero-desc,
+:root[data-bbs-theme="dark"] .bbs-hero-credit {
+  color: #e4e4e4;
+}
+
+:root[data-bbs-theme="dark"] .bbs-hero-building {
+  opacity: 0.14;
+  filter: invert(1);
+}
+
+:root[data-bbs-theme="dark"] .bbs-choose-panel {
+  background: rgba(26, 26, 26, 0.96);
+  border-color: #2c2c2c;
+}
+
+:root[data-bbs-theme="dark"] .bbs-subject-panel {
+  background: #1b1b1b;
+  border-color: #2c2c2c;
+}
+
+:root[data-bbs-theme="dark"] .bbs-subject-tile {
+  background: #23191a;
+  border-color: #3a2325;
+}
+
+:root[data-bbs-theme="dark"] .bbs-subject-tile:hover {
+  background: #2b1d1f;
+}
+
+:root[data-bbs-theme="dark"] .bbs-why-icon {
+  background: rgba(229, 9, 20, 0.14);
+  border-radius: 10px;
+}
+
+/* =========================================================
+   8. RESPONSIVE BREAKPOINTS (MOBILE-FIRST REDESIGN)
+   ========================================================= */
+
+@media (max-width: 1120px) {
+  .bbs-subjects-panels {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bbs-why-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .bbs-container {
+    width: min(100%, calc(100% - 20px));
+  }
+
+  .bbs-hero {
+    padding: 12px 0 14px;
+  }
+
+  .bbs-hero-bg-shapes {
+    width: 35%;
+    height: 205px;
+    top: 0;
+    right: 0;
+    bottom: auto;
+    opacity: 0.94;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 38%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 38%);
+  }
+
+  .bbs-hero-shape-black {
+    width: 88px;
+    right: 2%;
+  }
+
+  .bbs-hero-shape-red-main {
+    width: 108px;
+    right: -20%;
+  }
+
+  .bbs-hero-shape-red-stripe {
+    display: none;
+  }
+
+  .bbs-hero-building {
+    top: 2px;
+    right: 16%;
+    width: 215px;
+    max-width: 52vw;
+    transform: none;
+    opacity: 0.56;
+  }
+
+  .bbs-hero-inner {
+    grid-template-columns: minmax(0, 1.62fr) minmax(0, 0.78fr);
+    grid-template-rows: auto auto auto auto auto;
+    grid-template-areas:
+      "head student"
+      "desc student"
+      "credit student"
+      "pills pills"
+      "center center";
+    column-gap: 6px;
+    row-gap: 5px;
+    min-height: auto;
+    align-items: start;
+  }
+
+  .bbs-hero-head {
+    grid-area: head;
+    min-width: 0;
+    text-align: left;
+    padding-top: 0;
+  }
+
+  .bbs-hero-meta {
+    display: contents;
+  }
+
+  .bbs-hero-desc {
+    grid-area: desc;
+    min-width: 0;
+    text-align: left;
+    margin: 2px 0 0;
+    max-width: none;
+    font-size: 12px;
+    line-height: 1.42;
+  }
+
+  .bbs-hero-credit {
+    grid-area: credit;
+    min-width: 0;
+    justify-self: start;
+    margin-top: 2px;
+    font-size: 12px;
+  }
+
+  .bbs-hero-pills {
+    grid-area: pills;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+    margin-top: 6px;
+    position: relative;
+    z-index: 5;
+  }
+
+  .bbs-hero-pill {
+    min-width: 0;
+    justify-content: center;
+    white-space: normal;
+    overflow-wrap: break-word;
+    line-height: 1.2;
+    padding: 6px 6px;
+    font-size: 10.5px;
+    border-radius: 9px;
+  }
+
+  .bbs-choose-panel {
+    grid-area: center;
+    min-width: 0;
+    max-width: none;
+    margin-top: 4px;
+    padding: 12px 12px 13px;
+  }
+
+  .bbs-class-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bbs-class-card,
+  .bbs-class-card-left,
+  .bbs-class-info {
+    min-width: 0;
+  }
+
+  .bbs-hero-right {
+    grid-area: student;
+    min-width: 0;
+    align-self: end;
+    justify-content: flex-end;
+    min-height: 170px;
+    pointer-events: none;
+  }
+
+  .bbs-hero-student-img {
+    max-width: 185px;
+    max-height: 235px;
+    margin-bottom: -6px;
+    margin-right: -4px;
+  }
+
+  .bbs-stats-section {
+    margin-top: -2px;
+    padding: 0 0 16px;
+  }
+
+  .bbs-stats-bar {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2px;
+    padding: 12px 14px;
+    border-radius: 13px;
+  }
+
+  .bbs-stat-item {
+    min-width: 0;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    gap: 4px;
+    padding: 3px 3px;
+  }
+
+  .bbs-stat-text {
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+
+  .bbs-stat-item:not(:last-child)::after {
+    top: 14%;
+    height: 72%;
+  }
+
+  .bbs-stat-text strong {
+    font-size: 13px;
+  }
+
+  .bbs-stat-text span {
+    font-size: 9.5px;
+  }
+
+  .bbs-subjects-wrapper {
+    padding: 0 0 16px;
+  }
+
+  .bbs-subject-panel {
+    min-width: 0;
+  }
+
+  .bbs-subject-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .bbs-subject-tile {
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+
+  .bbs-why-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .bbs-why-card {
+    min-width: 0;
+    flex-direction: column;
+    text-align: center;
+    gap: 6px;
+    padding: 11px 8px;
+  }
+
+  .bbs-why-text {
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+}
+
+@media (max-width: 680px) {
+  .bbs-hero-badge {
+    padding: 4px 10px;
+    font-size: 10px;
+    gap: 5px;
+  }
+
+  .bbs-hero-badge svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .bbs-hero-title {
+    margin-top: 6px;
+    font-size: clamp(15.5px, 4.5vw, 21px);
+    letter-spacing: -0.5px;
+    white-space: nowrap;
+  }
+
+  .bbs-hero-highlight-row {
+    display: flex;
+    max-width: 100%;
+    margin-top: 4px;
+    gap: 5px;
+  }
+
+  .bbs-hero-highlight {
+    font-size: clamp(13px, 3.85vw, 18.5px);
+    padding: 4px 9px 5px 8px;
+    border-radius: 5px;
+    max-width: 100%;
+  }
+
+  .bbs-hero-slashes {
+    display: none;
+  }
+
+  .bbs-hero-desc {
+    font-size: 10.5px;
+    line-height: 1.38;
+  }
+
+  .bbs-hero-credit {
+    font-size: 10.5px;
+  }
+
+  .bbs-verified-icon {
+    width: 14px;
+    height: 14px;
+  }
+
+  .bbs-hero-student-img {
+    max-width: 142px;
+    max-height: 186px;
+  }
+
+  .bbs-hero-pill {
+    padding: 5px 4px;
+    font-size: 9.5px;
+    gap: 4px;
+  }
+
+  .bbs-hero-pill svg {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+  }
+
+  .bbs-choose-header {
+    margin-bottom: 9px;
+  }
+
+  .bbs-choose-title {
+    font-size: 16px;
+    gap: 6px;
+  }
+
+  .bbs-choose-title svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .bbs-choose-header p {
+    font-size: 9.8px;
+  }
+
+  .bbs-class-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .bbs-class-card {
+    padding: 9px 7px;
+    gap: 4px;
+    border-radius: 11px;
+  }
+
+  .bbs-class-card-left {
+    gap: 6px;
+  }
+
+  .bbs-class-icon-box {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+  }
+
+  .bbs-class-icon-box svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .bbs-class-info h3 {
+    font-size: 13px;
+  }
+
+  .bbs-class-info p {
+    font-size: 8.5px;
+    line-height: 1.15;
+  }
+
+  .bbs-class-arrow-btn {
+    width: 21px;
+    height: 21px;
+    font-size: 11px;
+  }
+
+  .bbs-stats-bar {
+    padding: 10px 11px;
+  }
+
+  .bbs-stats-bar::before,
+  .bbs-stats-bar::after {
+    width: 11px;
+  }
+
+  .bbs-stat-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .bbs-stat-text strong {
+    font-size: 11px;
+  }
+
+  .bbs-stat-text span {
+    font-size: 8.2px;
+    line-height: 1.15;
+  }
+
+  .bbs-subjects-panels {
+    gap: 12px;
+  }
+
+  .bbs-subject-panel {
+    padding: 12px 10px 13px;
+    border-radius: 14px;
+  }
+
+  .bbs-panel-header {
+    margin-bottom: 10px;
+    gap: 6px;
+  }
+
+  .bbs-panel-title {
+    font-size: 14px;
+    gap: 6px;
+  }
+
+  .bbs-panel-title svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .bbs-view-all {
+    font-size: 11px;
+  }
+
+  .bbs-subject-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .bbs-subject-tile {
+    min-height: 74px;
+    padding: 9px 4px 8px;
+    border-radius: 12px;
+  }
+
+  .bbs-subject-glyph {
+    width: 32px;
+    height: 32px;
+    margin-bottom: 5px;
+  }
+
+  .bbs-subject-glyph svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .bbs-subject-tile h3 {
+    font-size: 10.5px;
+  }
+
+  .bbs-why-section {
+    padding: 0 0 16px;
+  }
+
+  .bbs-why-heading {
+    gap: 8px;
+    margin-bottom: 11px;
+  }
+
+  .bbs-why-line {
+    width: 22px;
+    height: 2px;
+    flex-shrink: 0;
+  }
+
+  .bbs-why-heading h2 {
+    font-size: clamp(13.5px, 3.9vw, 16px);
+    white-space: nowrap;
+  }
+
+  .bbs-why-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .bbs-why-card {
+    padding: 9px 5px;
+    gap: 4px;
+    border-radius: 12px;
+  }
+
+  .bbs-why-icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .bbs-why-icon svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .bbs-why-text strong {
+    font-size: 10.5px;
+  }
+
+  .bbs-why-text span {
+    font-size: 8.5px;
+  }
+}
+
+@media (max-width: 375px) {
+  .bbs-container {
+    width: min(100%, calc(100% - 16px));
+  }
+
+  .bbs-hero-inner {
+    grid-template-columns: minmax(0, 1.58fr) minmax(0, 0.82fr);
+    column-gap: 4px;
+  }
+
+  .bbs-hero-title {
+    font-size: 15px;
+  }
+
+  .bbs-panel-title {
+    font-size: 12.5px;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .bbs-hero-highlight {
+    font-size: 12.5px;
+    padding: 3px 7px 4px;
+  }
+
+  .bbs-hero-student-img {
+    max-width: 116px;
+    max-height: 158px;
+  }
+
+  .bbs-hero-pills {
+    gap: 4px;
+  }
+
+  .bbs-hero-pill {
+    padding: 5px 3px;
+    font-size: 8.8px;
+    gap: 3px;
+  }
+
+  .bbs-class-card {
+    padding: 8px 6px;
+    gap: 3px;
+  }
+
+  .bbs-class-icon-box {
+    width: 26px;
+    height: 26px;
+  }
+
+  .bbs-class-info h3 {
+    font-size: 12px;
+  }
+
+  .bbs-class-info p {
+    font-size: 7.8px;
+  }
+
+  .bbs-class-arrow-btn {
+    width: 19px;
+    height: 19px;
+    font-size: 10px;
+  }
+
+  .bbs-stats-bar {
+    padding: 9px 10px;
+  }
+
+  .bbs-stat-text strong {
+    font-size: 10px;
+  }
+
+  .bbs-stat-text span {
+    font-size: 7.6px;
+  }
+
+  .bbs-subject-tile h3 {
+    font-size: 9.8px;
+  }
+
+  .bbs-why-heading {
+    gap: 6px;
+  }
+
+  .bbs-why-line {
+    width: 12px;
+  }
+
+  .bbs-why-heading h2 {
+    font-size: clamp(12px, 3.7vw, 14px);
+    white-space: normal;
+  }
+
+  .bbs-why-text strong {
+    font-size: 9.8px;
+  }
+
+  .bbs-why-text span {
+    font-size: 8px;
+  }
+}

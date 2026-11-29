@@ -1,6 +1,10 @@
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { supabase } from "../lib/supabaseClient";
+import { ResourceTypeIcon, UiIcon } from "../components/SubjectIcons";
+import SubjectHeroVisual from "../components/SubjectHeroVisual";
+import DarkPrepTipBanner from "../components/DarkPrepTipBanner";
+import QuickResourceStrip from "../components/QuickResourceStrip";
 import "./Class12Resource.css";
 
 function Class12Resource() {
@@ -305,8 +309,7 @@ function Class12Resource() {
 
     link.href = downloadUrl;
     link.download = fileName;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
+
 
     document.body.appendChild(link);
     link.click();
@@ -325,74 +328,73 @@ function Class12Resource() {
   // ========================================
 
   return (
-    <main className="class12-resource-page">
-
+    <main className="bbs-page class12-resource-page">
       {/* ====================================
-          HEADER
+          MASTER RESOURCE HERO
       ==================================== */}
+      <section className="bbs-subhero">
+        <div className="bbs-subhero-curve-left" aria-hidden="true" />
+        <div className="bbs-subhero-curve-right" aria-hidden="true" />
+        <img
+          src="/images/bseb-building.jpg"
+          alt=""
+          aria-hidden="true"
+          className="bbs-subhero-building"
+        />
 
-      <header className="class12-resource-header">
+        <div className="bbs-wrap">
+          <div className="bbs-subhero-grid">
+            <div>
+              <button
+                type="button"
+                className="bbs-back-pill"
+                onClick={() => navigate(backUrl)}
+              >
+                ← Back to {subjectName}
+              </button>
 
-        <button
-          className="class12-resource-back"
-          onClick={() => navigate(backUrl)}
-        >
-          ← Back to {subjectName}
-        </button>
+              <div>
+                <span className="bbs-subhero-badge">
+                  <UiIcon name="graduation" size={14} color="#FFFFFF" />
+                  <span>
+                    CLASS 12 • {streamName.toUpperCase()} •{" "}
+                    {currentResource.badge}
+                  </span>
+                </span>
+              </div>
 
-        <div className="class12-resource-badge">
-          {currentResource.badge}
+              <h1 className="bbs-subhero-title">
+                {subjectName}{" "}
+                <span className="bbs-red-underline">
+                  {currentResource.title}
+                </span>
+              </h1>
+
+              <p className="bbs-subhero-subtitle">
+                {currentResource.description}
+              </p>
+
+              <div className="bbs-subhero-pills">
+                <div className="bbs-subhero-pill">
+                  <UiIcon name="shield" size={14} color="#E60012" />
+                  <span>Bihar Board Focused</span>
+                </div>
+                <div className="bbs-subhero-pill">
+                  <UiIcon name="check" size={14} color="#E60012" />
+                  <span>Chapter Wise Material</span>
+                </div>
+                <div className="bbs-subhero-pill">
+                  <UiIcon name="book" size={14} color="#E60012" />
+                  <span>Free &amp; Easy Access</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="bbs-subhero-visual">
+              <SubjectHeroVisual variant={subject} label={subjectName} />
+            </div>
+          </div>
         </div>
-
-        <h1>
-          {subjectName} {currentResource.title}
-        </h1>
-
-        <p>
-          {currentResource.description}
-        </p>
-
-      </header>
-
-      {/* ====================================
-          INTRO
-          Existing CSS hides this section
-      ==================================== */}
-
-      <section className="class12-resource-intro">
-
-        <div className="class12-resource-main-icon">
-          {currentResource.icon}
-        </div>
-
-        <div className="class12-resource-intro-content">
-
-          <span>
-            CLASS 12 • {streamName.toUpperCase()}
-          </span>
-
-          <h2>
-            {currentResource.title}
-          </h2>
-
-          <p>
-            {currentResource.description}
-          </p>
-
-        </div>
-
-        <div className="class12-resource-count">
-
-          <strong>
-            {resources.length}
-          </strong>
-
-          <span>
-            PDFs Available
-          </span>
-
-        </div>
-
       </section>
 
       {/* ====================================
@@ -418,24 +420,9 @@ function Class12Resource() {
         ================================== */}
 
         {loading && (
-          <div
-            style={{
-              textAlign: "center",
-              padding: "50px 20px",
-            }}
-          >
-            <h3>
-              ⏳ Loading PDFs...
-            </h3>
-
-            <p
-              style={{
-                color: "#64748b",
-                marginTop: "8px",
-              }}
-            >
-              Study material load ho raha hai.
-            </p>
+          <div className="class12-resource-loading">
+            <h3>Loading PDFs...</h3>
+            <p>Study material load ho raha hai.</p>
           </div>
         )}
 
@@ -444,18 +431,9 @@ function Class12Resource() {
         ================================== */}
 
         {!loading && error && (
-          <div
-            style={{
-              maxWidth: "700px",
-              margin: "30px auto",
-              padding: "20px",
-              background: "#fff1f2",
-              color: "#be123c",
-              borderRadius: "14px",
-              textAlign: "center",
-            }}
-          >
-            ❌ {error}
+          <div className="class12-resource-error">
+            <UiIcon name="alert" size={20} color="#E50914" />
+            <span>{error}</span>
           </div>
         )}
 
@@ -466,55 +444,19 @@ function Class12Resource() {
         {!loading &&
           !error &&
           resources.length === 0 && (
-            <div
-              style={{
-                textAlign: "center",
-                padding: "65px 20px",
-              }}
-            >
-              <div
-                style={{
-                  width: "70px",
-                  height: "70px",
-                  margin: "0 auto 18px",
-                  borderRadius: "20px",
-                  background: "#eef5ff",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  fontSize: "32px",
-                }}
-              >
-                📂
+            <div className="class12-resource-empty">
+              <div className="class12-resource-empty-icon">
+                <UiIcon name="folder" size={32} color="#E50914" />
               </div>
 
-              <h3
-                style={{
-                  margin: 0,
-                  color: "#111827",
-                  fontSize: "22px",
-                }}
-              >
-                No Study Material Available
-              </h3>
+              <h3>No Study Material Available</h3>
 
-              <p
-                style={{
-                  color: "#64748b",
-                  marginTop: "9px",
-                }}
-              >
-                Is subject ke liye study material
-                abhi upload nahi kiya gaya hai.
+              <p>
+                Is subject ke liye study material abhi upload nahi kiya gaya
+                hai.
               </p>
 
-              <p
-                style={{
-                  color: "#94a3b8",
-                  fontSize: "13px",
-                  marginTop: "5px",
-                }}
-              >
+              <p style={{ fontSize: "13px", marginTop: "6px" }}>
                 PDFs will be uploaded soon.
               </p>
             </div>
@@ -612,7 +554,7 @@ function Class12Resource() {
                 >
 
                   <div className="model-icon">
-                    📝
+                    <ResourceTypeIcon type="model-papers" size={30} />
                   </div>
 
                   <div className="resource-card-content">
@@ -687,7 +629,7 @@ function Class12Resource() {
                 >
 
                   <div className="set-icon">
-                    🎯
+                    <ResourceTypeIcon type="objective" size={30} />
                   </div>
 
                   <div className="set-content">
@@ -761,7 +703,7 @@ function Class12Resource() {
                 >
 
                   <div className="set-icon">
-                    ✍️
+                    <ResourceTypeIcon type="subjective" size={30} />
                   </div>
 
                   <div className="set-content">
@@ -822,28 +764,12 @@ function Class12Resource() {
           TIP
       ==================================== */}
 
-      <section className="class12-resource-tip">
+      <DarkPrepTipBanner description="Previous year papers aur model papers ko solve karke apni exam preparation aur strong karo." />
 
-        <div className="class12-tip-icon">
-          💡
-        </div>
-
-        <div>
-
-          <h3>
-            Preparation Tip
-          </h3>
-
-          <p>
-            Previous year papers aur model papers
-            ko solve karke apni exam preparation
-            aur strong karo.
-          </p>
-
-        </div>
-
-      </section>
-
+      <QuickResourceStrip
+        basePath={`/class-12/${streamName.toLowerCase()}/${subject}`}
+        subjectLabel={subjectName}
+      />
     </main>
   );
 }

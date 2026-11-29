@@ -1,401 +1,251 @@
-/* ================= MAIN ================= */
+/* =========================================================
+   ARTS 12 PAGE — RED + WHITE + BLACK THEME
+   ========================================================= */
 
 .arts12-page {
+  width: 100%;
   min-height: 100vh;
-  background: #f7f9fc;
-  padding-bottom: 70px;
+  background: var(--bbs-soft);
+  color: var(--bbs-text);
+  overflow-x: hidden;
+  padding-bottom: 50px;
 }
 
-
-/* ================= HEADER ================= */
-
 .arts12-header {
+  background: var(--bbs-white);
+  border-bottom: 1px solid var(--bbs-border);
+  padding: 40px 20px 46px;
   text-align: center;
-  padding: 45px 20px 60px;
+}
 
-  background: linear-gradient(
-    135deg,
-    #fff7ed,
-    #fffaf5
-  );
-
-  border-bottom: 1px solid #f1e7dc;
+.arts12-header-inner {
+  width: min(920px, 100%);
+  margin: 0 auto;
 }
 
 .arts12-back {
-  border: none;
-
-  background: white;
-
-  padding: 11px 18px;
-
-  border-radius: 12px;
-
-  color: #ea580c;
-
-  font-size: 14px;
-  font-weight: 600;
-
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--bbs-border);
+  background: var(--bbs-card-bg);
+  color: var(--bbs-text);
+  font-size: 13px;
+  font-weight: 700;
   cursor: pointer;
-
-  box-shadow:
-    0 5px 18px rgba(0, 0, 0, 0.06);
-
-  margin-bottom: 24px;
-
-  transition: 0.25s ease;
+  margin-bottom: 20px;
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
 .arts12-back:hover {
-  transform: translateX(-4px);
+  border-color: var(--bbs-red);
+  color: var(--bbs-red);
+  transform: translateX(-3px);
 }
 
 .arts12-badge {
   display: inline-flex;
-
-  padding: 8px 16px;
-
-  border-radius: 30px;
-
-  background: #ffedd5;
-
-  color: #ea580c;
-
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--bbs-red-tint);
+  border: 1px solid var(--bbs-red-border);
+  color: var(--bbs-red);
   font-size: 12px;
-
   font-weight: 800;
-
-  letter-spacing: 0.5px;
-
-  margin-bottom: 18px;
+  letter-spacing: 0.6px;
+  margin-bottom: 14px;
 }
 
 .arts12-header h1 {
-  margin: 0;
-
-  color: #111827;
-
-  font-size: clamp(32px, 5vw, 55px);
-
-  font-weight: 800;
-
+  font-size: clamp(30px, 4.5vw, 48px);
+  font-weight: 900;
+  color: var(--bbs-text);
   letter-spacing: -1px;
 }
 
 .arts12-header h1 span {
-  color: #ea580c;
+  color: var(--bbs-red);
 }
 
 .arts12-header p {
-  max-width: 700px;
-
-  margin: 14px auto 0;
-
-  color: #64748b;
-
-  font-size: 16px;
-
-  line-height: 1.7;
+  margin: 12px auto 0;
+  max-width: 580px;
+  font-size: 15.5px;
+  color: var(--bbs-text-secondary);
+  line-height: 1.6;
 }
 
-
-/* ================= SUBJECT SECTION ================= */
+/* ================= SUBJECTS ================= */
 
 .arts12-subject-section {
-  max-width: 1150px;
-
-  margin: 55px auto 0;
-
-  padding: 0 20px;
+  width: min(1200px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 44px 0 36px;
 }
 
 .arts12-section-heading {
   text-align: center;
-
-  margin-bottom: 30px;
+  margin-bottom: 28px;
 }
 
-.arts12-section-heading span {
-  color: #ea580c;
-
-  font-size: 11px;
-
+.arts12-section-heading > span {
+  font-size: 11.5px;
   font-weight: 800;
-
   letter-spacing: 1px;
+  color: var(--bbs-red);
 }
 
 .arts12-section-heading h2 {
-  margin: 8px 0;
+  margin-top: 6px;
+  font-size: clamp(25px, 3vw, 34px);
+  font-weight: 900;
+  color: var(--bbs-text);
+}
 
-  color: #111827;
-
-  font-size: 30px;
+.arts12-section-heading h2 strong {
+  color: var(--bbs-red);
 }
 
 .arts12-section-heading p {
-  margin: 0;
-
-  color: #64748b;
-
-  font-size: 14px;
+  margin-top: 6px;
+  font-size: 14.5px;
+  color: var(--bbs-text-secondary);
 }
-
-
-/* ================= SUBJECT GRID ================= */
 
 .arts12-subject-grid {
   display: grid;
-
-  grid-template-columns:
-    repeat(2, 1fr);
-
-  gap: 22px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
 }
-
-
-/* ================= CARD ================= */
 
 .arts12-subject-card {
   position: relative;
-
-  min-height: 220px;
-
-  padding: 27px;
-
-  border-radius: 22px;
-
-  border: 1px solid;
-
+  display: flex;
+  flex-direction: column;
+  padding: 24px 20px;
+  background: var(--bbs-card-bg);
+  border: 1px solid var(--bbs-border);
+  border-radius: 18px;
   cursor: pointer;
-
-  overflow: hidden;
-
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
+  box-shadow: var(--bbs-shadow);
+  transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
 }
 
 .arts12-subject-card:hover {
-  transform: translateY(-6px);
+  transform: translateY(-5px);
+  border-color: var(--bbs-red);
+  background: var(--bbs-red-tint);
+  box-shadow: var(--bbs-shadow-hover);
 }
-
-
-/* ================= ICON ================= */
-
-.arts12-subject-icon {
-  width: 62px;
-  height: 62px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  border-radius: 17px;
-
-  background: rgba(255, 255, 255, 0.85);
-
-  font-size: 30px;
-
-  margin-bottom: 25px;
-}
-
-
-/* ================= NUMBER ================= */
 
 .arts12-subject-number {
   position: absolute;
-
-  right: 25px;
-  top: 20px;
-
-  font-size: 55px;
-
+  top: 16px;
+  right: 16px;
+  font-size: 12px;
   font-weight: 900;
-
-  opacity: 0.08;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--bbs-gray);
+  color: var(--bbs-text-secondary);
 }
 
-
-/* ================= TEXT ================= */
-
-.arts12-subject-card h3 {
-  margin: 0;
-
-  font-size: 24px;
-
-  color: #111827;
-}
-
-.arts12-subject-card p {
-  margin: 8px 0 20px;
-
-  color: #64748b;
-
-  font-size: 13px;
-}
-
-.arts12-subject-card > span {
-  color: #2563eb;
-
-  font-size: 13px;
-
-  font-weight: 800;
-}
-
-
-/* ================= COLORS ================= */
-
-.history {
-  background: #eff6ff;
-  border-color: #bfdbfe;
-}
-
-.history .arts12-subject-icon {
-  background: #dbeafe;
-}
-
-.geography {
-  background: #ecfdf5;
-  border-color: #a7f3d0;
-}
-
-.geography .arts12-subject-icon {
-  background: #d1fae5;
-}
-
-.political {
-  background: #f5f3ff;
-  border-color: #ddd6fe;
-}
-
-.political .arts12-subject-icon {
-  background: #ede9fe;
-}
-
-.economics {
-  background: #fff7ed;
-  border-color: #fed7aa;
-}
-
-.economics .arts12-subject-icon {
-  background: #ffedd5;
-}
-
-.sociology {
-  background: #fdf2f8;
-  border-color: #fbcfe8;
-}
-
-.sociology .arts12-subject-icon {
-  background: #fce7f3;
-}
-
-.psychology {
-  background: #ecfeff;
-  border-color: #a5f3fc;
-}
-
-.psychology .arts12-subject-icon {
-  background: #cffafe;
-}
-
-.philosophy {
-  background: #fefce8;
-  border-color: #fde68a;
-}
-
-.philosophy .arts12-subject-icon {
-  background: #fef3c7;
-}
-
-.home-science {
-  background: #f0fdf4;
-  border-color: #bbf7d0;
-}
-
-.home-science .arts12-subject-icon {
-  background: #dcfce7;
-}
-
-
-/* ================= INFO ================= */
-
-.arts12-info {
-  max-width: 1060px;
-
-  margin: 55px auto 0;
-
-  padding: 22px;
-
-  display: flex;
-
-  align-items: center;
-
-  gap: 16px;
-
-  background: white;
-
-  border: 1px solid #e5eaf1;
-
-  border-radius: 18px;
-
-  box-shadow:
-    0 10px 30px rgba(15, 23, 42, 0.05);
-}
-
-.arts12-info-icon {
-  width: 52px;
-  height: 52px;
-
-  min-width: 52px;
-
+.arts12-subject-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: var(--bbs-red-tint);
+  border: 1px solid var(--bbs-red-border);
   display: flex;
   align-items: center;
   justify-content: center;
+  margin-bottom: 14px;
+}
 
-  background: #fff7ed;
+.arts12-subject-card h3 {
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--bbs-text);
+}
 
-  border-radius: 14px;
+.arts12-subject-card p {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--bbs-text-secondary);
+  flex: 1;
+}
 
-  font-size: 24px;
+.arts12-subject-card > span {
+  margin-top: 16px;
+  display: inline-flex;
+  width: fit-content;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--bbs-red);
+}
+
+/* ================= INFO ================= */
+
+.arts12-info-wrap {
+  width: min(1200px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+.arts12-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 22px 24px;
+  background: var(--bbs-card-bg);
+  border: 1px solid var(--bbs-border);
+  border-left: 4px solid var(--bbs-red);
+  border-radius: 16px;
+  box-shadow: var(--bbs-shadow);
+}
+
+.arts12-info-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 13px;
+  background: var(--bbs-red-tint);
+  border: 1px solid var(--bbs-red-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .arts12-info h3 {
-  margin: 0;
-
-  color: #111827;
-
-  font-size: 17px;
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--bbs-text);
 }
 
 .arts12-info p {
-  margin: 5px 0 0;
-
-  color: #64748b;
-
-  font-size: 13px;
-
-  line-height: 1.6;
+  margin-top: 4px;
+  font-size: 13.5px;
+  color: var(--bbs-text-secondary);
+  line-height: 1.55;
 }
 
+@media (max-width: 1020px) {
+  .arts12-subject-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
 
-/* ================= MOBILE ================= */
-
-@media (max-width: 700px) {
-
+@media (max-width: 560px) {
   .arts12-subject-grid {
     grid-template-columns: 1fr;
   }
 
-  .arts12-header {
-    padding: 35px 18px 45px;
-  }
-
   .arts12-info {
-    margin: 40px 20px 0;
-
-    align-items: flex-start;
+    flex-direction: column;
+    text-align: center;
   }
-
 }

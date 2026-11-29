@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../context/useAuth";
+import { UiIcon } from "../components/SubjectIcons";
 import "./AuthPage.css";
 import "../components/AuthModal.css";
 
@@ -89,7 +90,10 @@ function AuthPage({ initialMode = "login" }) {
         </div>
 
         <div className="auth-modal-header">
-          <span className="auth-badge">🎓 BiharBoardStudy Portal</span>
+          <span className="auth-badge">
+            <UiIcon name="graduation" size={14} color="#E50914" />
+            BiharBoardStudy Portal
+          </span>
           <h2>
             {mode === "forgot"
               ? "Reset Password"
@@ -108,7 +112,7 @@ function AuthPage({ initialMode = "login" }) {
 
         {!isFirebaseConfigured && (
           <div className="auth-demo-notice">
-            <span>💡</span>
+            <UiIcon name="lightbulb" size={16} color="#E50914" />
             <span>
               <strong>Demo Mode:</strong> Live preview enabled.
             </span>
@@ -117,14 +121,14 @@ function AuthPage({ initialMode = "login" }) {
 
         {error && (
           <div className="auth-alert error">
-            <span>⚠️</span>
+            <UiIcon name="alert" size={16} color="#E50914" />
             <span>{error}</span>
           </div>
         )}
 
         {success && (
           <div className="auth-alert success">
-            <span>✅</span>
+            <UiIcon name="check" size={16} color="#E50914" />
             <span>{success}</span>
           </div>
         )}
@@ -135,7 +139,9 @@ function AuthPage({ initialMode = "login" }) {
               <div className="auth-field">
                 <label htmlFor="page-auth-name">Full Name</label>
                 <div className="auth-input-wrapper">
-                  <span className="auth-input-icon">👤</span>
+                  <span className="auth-input-icon">
+                    <UiIcon name="user" size={16} />
+                  </span>
                   <input
                     id="page-auth-name"
                     type="text"
@@ -151,7 +157,9 @@ function AuthPage({ initialMode = "login" }) {
             <div className="auth-field">
               <label htmlFor="page-auth-email">Email Address</label>
               <div className="auth-input-wrapper">
-                <span className="auth-input-icon">📧</span>
+                <span className="auth-input-icon">
+                  <UiIcon name="mail" size={16} />
+                </span>
                 <input
                   id="page-auth-email"
                   type="email"
@@ -168,7 +176,9 @@ function AuthPage({ initialMode = "login" }) {
               <div className="auth-field">
                 <label htmlFor="page-auth-password">Password</label>
                 <div className="auth-input-wrapper">
-                  <span className="auth-input-icon">🔒</span>
+                  <span className="auth-input-icon">
+                    <UiIcon name="lock" size={16} />
+                  </span>
                   <input
                     id="page-auth-password"
                     type={showPassword ? "text" : "password"}
@@ -184,7 +194,10 @@ function AuthPage({ initialMode = "login" }) {
                     onClick={() => setShowPassword(!showPassword)}
                     aria-label="Toggle password visibility"
                   >
-                    {showPassword ? "👁️" : "🙈"}
+                    <UiIcon
+                      name={showPassword ? "eye" : "eyeOff"}
+                      size={16}
+                    />
                   </button>
                 </div>
               </div>

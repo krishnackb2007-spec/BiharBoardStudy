@@ -1024,7 +1024,7 @@ export default function AdminDashboard() {
                                 background:
                                   "transparent",
                                 color:
-                                  "#2563eb",
+                                  "#e50914",
                                 cursor:
                                   "pointer",
                                 fontWeight:

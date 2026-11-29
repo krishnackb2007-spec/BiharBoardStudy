@@ -1,0 +1,152 @@
+/* =========================================================
+   BIHARBOARDSTUDY — MASTER DESIGN SYSTEM (RED + WHITE + BLACK)
+   ========================================================= */
+
+:root {
+  --bbs-red: #e60012;
+  --bbs-red-dark: #b5000b;
+  --bbs-red-tint: #fff3f4;
+  --bbs-red-border: #f5c2c6;
+  --bbs-black: #111111;
+  --bbs-dark: #1b1b1b;
+  --bbs-white: #ffffff;
+  --bbs-soft: #fafafa;
+  --bbs-gray: #f1f1f1;
+  --bbs-border: #e6e6e6;
+  --bbs-text: #111111;
+  --bbs-text-secondary: #666666;
+  --bbs-card-bg: #ffffff;
+  --bbs-surface-alt: #f7f7f7;
+  --bbs-shadow: 0 12px 30px rgba(17, 17, 17, 0.06);
+  --bbs-shadow-hover: 0 18px 38px rgba(230, 0, 18, 0.13);
+}
+
+:root[data-bbs-theme="dark"] {
+  --bbs-red: #e60012;
+  --bbs-red-dark: #ff2939;
+  --bbs-red-tint: rgba(230, 0, 18, 0.14);
+  --bbs-red-border: rgba(230, 0, 18, 0.36);
+  --bbs-black: #ffffff;
+  --bbs-dark: #111111;
+  --bbs-white: #161616;
+  --bbs-soft: #111111;
+  --bbs-gray: #222222;
+  --bbs-border: #2c2c2c;
+  --bbs-text: #f5f5f5;
+  --bbs-text-secondary: #a8a8a8;
+  --bbs-card-bg: #1b1b1b;
+  --bbs-surface-alt: #141414;
+  --bbs-shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
+  --bbs-shadow-hover: 0 18px 38px rgba(230, 0, 18, 0.24);
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--bbs-soft);
+  color: var(--bbs-text);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* =========================================================
+   SHARED PLACEHOLDER & 404 PAGES (/pyq, /notes, /about, *)
+   ========================================================= */
+
+.bbs-stub-page {
+  min-height: calc(100vh - 240px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 56px 20px;
+  background: var(--bbs-soft);
+}
+
+.bbs-stub-card {
+  width: 100%;
+  max-width: 560px;
+  background: var(--bbs-card-bg);
+  border: 1px solid var(--bbs-border);
+  border-top: 4px solid var(--bbs-red);
+  border-radius: 20px;
+  padding: 40px 28px;
+  text-align: center;
+  box-shadow: var(--bbs-shadow);
+}
+
+.bbs-stub-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--bbs-red-tint);
+  border: 1px solid var(--bbs-red-border);
+  color: var(--bbs-red);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.bbs-stub-card h1 {
+  font-size: clamp(26px, 4vw, 36px);
+  font-weight: 900;
+  color: var(--bbs-text);
+  letter-spacing: -0.6px;
+}
+
+.bbs-stub-card p {
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--bbs-text-secondary);
+}
+
+.bbs-stub-actions {
+  margin-top: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.bbs-stub-btn-primary {
+  padding: 11px 22px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, #e60012, #b5000b);
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(230, 0, 18, 0.26);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bbs-stub-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(230, 0, 18, 0.34);
+}
+
+.bbs-stub-btn-secondary {
+  padding: 11px 22px;
+  border-radius: 10px;
+  border: 1px solid var(--bbs-border);
+  background: var(--bbs-card-bg);
+  color: var(--bbs-text);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.bbs-stub-btn-secondary:hover {
+  border-color: #e60012;
+  color: #e60012;
+  transform: translateY(-2px);
+}

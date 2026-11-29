@@ -1,24 +1,19 @@
-/* ================= RESOURCE PAGE ================= */
+/* ================= RESOURCE PAGE (LEGACY CLASSES — RED + WHITE + BLACK) ================= */
 
 .resource-page {
   min-height: 100vh;
-  background: #f7fbff;
+  background: var(--bbs-soft);
+  color: var(--bbs-text);
 }
-
-
-/* ================= HERO ================= */
 
 .resource-hero {
   max-width: 1200px;
   margin: auto;
-
-  padding: 70px 30px;
-
+  padding: 60px 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-
-  gap: 50px;
+  gap: 40px;
 }
 
 .resource-hero-content {
@@ -26,351 +21,184 @@
 }
 
 .resource-back {
-  border: none;
-  background: transparent;
-
-  color: #1769d1;
-
+  border: 1px solid var(--bbs-border);
+  background: var(--bbs-card-bg);
+  color: var(--bbs-text);
   font-size: 13px;
   font-weight: 700;
-
   cursor: pointer;
-
-  padding: 0;
-  margin-bottom: 25px;
+  padding: 9px 16px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
 .resource-back:hover {
-  transform: translateX(-4px);
+  transform: translateX(-3px);
+  border-color: var(--bbs-red);
+  color: var(--bbs-red);
 }
 
 .resource-badge {
   display: inline-block;
-
-  padding: 8px 14px;
-
-  border-radius: 50px;
-
-  background: #e8f3ff;
-  color: #1769d1;
-
-  font-size: 10px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--bbs-red-tint);
+  border: 1px solid var(--bbs-red-border);
+  color: var(--bbs-red);
+  font-size: 11px;
   font-weight: 800;
-
-  letter-spacing: 1px;
+  letter-spacing: 0.8px;
 }
 
 .resource-hero h1 {
-  margin: 18px 0;
-
-  color: #14213d;
-
-  font-size: 48px;
+  margin: 16px 0;
+  color: var(--bbs-text);
+  font-size: clamp(32px, 4.5vw, 48px);
 }
 
 .resource-hero h1 span {
   display: block;
-  color: #1769d1;
+  color: var(--bbs-red);
 }
 
 .resource-hero p {
-  color: #667991;
-
+  color: var(--bbs-text-secondary);
   font-size: 15px;
-
-  line-height: 1.8;
-
+  line-height: 1.7;
   max-width: 650px;
 }
 
 .resource-hero-icon {
-  width: 180px;
-  height: 180px;
-
+  width: 160px;
+  height: 160px;
   flex-shrink: 0;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
-  background: linear-gradient(
-    145deg,
-    #1769d1,
-    #0b4fa8
-  );
-
-  border-radius: 35px;
-
-  font-size: 75px;
-
-  box-shadow:
-    0 25px 55px rgba(23, 105, 209, 0.25);
-
-  transform: rotate(4deg);
+  background: linear-gradient(145deg, #e50914, #b80008);
+  border-radius: 28px;
+  color: #ffffff;
+  font-size: 64px;
+  box-shadow: 0 22px 48px rgba(229, 9, 20, 0.28);
 }
-
-
-/* ================= CONTENT ================= */
 
 .resource-content {
-  padding: 80px 30px;
-
-  background: white;
+  padding: 60px 24px;
+  background: var(--bbs-white);
 }
 
-.resource-heading {
-  text-align: center;
-
-  margin-bottom: 45px;
-}
-
-.resource-heading span {
-  color: #1769d1;
-
-  font-size: 10px;
-  font-weight: 800;
-
-  letter-spacing: 1px;
-}
-
-.resource-heading h2 {
-  margin: 10px 0;
-
-  color: #14213d;
-
-  font-size: 35px;
-}
-
-.resource-heading p {
-  color: #71839a;
-
-  font-size: 13px;
-}
-
-
-/* ================= PDF LIST ================= */
-
-.resource-list {
-  max-width: 1050px;
-
+.resource-content-header {
+  max-width: 1200px;
   margin: auto;
-
-  display: flex;
-  flex-direction: column;
-
-  gap: 15px;
+  margin-bottom: 36px;
 }
 
-.pdf-card {
-  padding: 20px 22px;
+.resource-content-header span {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  color: var(--bbs-red);
+}
 
-  display: flex;
-  align-items: center;
+.resource-content-header h2 {
+  color: var(--bbs-text);
+  font-size: 30px;
+  margin-top: 8px;
+}
 
+.resource-grid {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
   gap: 20px;
-
-  background: white;
-
-  border: 1px solid #deebf7;
-
-  border-radius: 17px;
-
-  box-shadow:
-    0 7px 22px rgba(30, 80, 130, 0.05);
-
-  transition: 0.3s ease;
 }
 
-.pdf-card:hover {
+.resource-item-card {
+  background: var(--bbs-card-bg);
+  border: 1px solid var(--bbs-border);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: var(--bbs-shadow);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.resource-item-card:hover {
   transform: translateY(-4px);
-
-  border-color: #bcd8f5;
-
-  box-shadow:
-    0 15px 35px rgba(30, 90, 160, 0.11);
+  border-color: var(--bbs-red);
 }
 
-.pdf-icon {
-  width: 55px;
-  height: 55px;
-
-  flex-shrink: 0;
-
+.resource-item-top {
   display: flex;
   align-items: center;
-  justify-content: center;
-
-  background: #edf6ff;
-
-  border-radius: 14px;
-
-  font-size: 25px;
+  justify-content: space-between;
+  margin-bottom: 16px;
 }
 
-.pdf-info {
-  flex: 1;
-}
-
-.pdf-info span {
-  color: #1769d1;
-
-  font-size: 9px;
-
+.resource-item-badge {
+  font-size: 10.5px;
   font-weight: 800;
-
-  letter-spacing: 0.8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--bbs-red-tint);
+  color: var(--bbs-red);
 }
 
-.pdf-info h3 {
-  margin: 5px 0;
-
-  color: #17263f;
-
-  font-size: 16px;
+.resource-item-card h3 {
+  color: var(--bbs-text);
+  font-size: 18px;
+  margin-bottom: 8px;
 }
 
-.pdf-info p {
-  margin: 0;
-
-  color: #71839a;
-
-  font-size: 11px;
+.resource-item-card p {
+  color: var(--bbs-text-secondary);
+  font-size: 13.5px;
+  line-height: 1.6;
+  margin-bottom: 18px;
 }
 
-
-/* ================= BUTTONS ================= */
-
-.pdf-actions {
+.resource-item-buttons {
   display: flex;
-
-  gap: 8px;
+  gap: 10px;
 }
 
-.pdf-actions button {
-  padding: 10px 15px;
-
+.resource-view-btn {
+  flex: 1;
   border: none;
-
-  border-radius: 8px;
-
-  background: #edf6ff;
-
-  color: #1769d1;
-
-  font-size: 11px;
-
-  font-weight: 800;
-
+  padding: 10px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #e50914, #b80008);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
   cursor: pointer;
-
-  transition: 0.25s ease;
 }
 
-.pdf-actions button:hover {
-  background: #1769d1;
-
-  color: white;
+.resource-download-btn {
+  flex: 1;
+  border: 1px solid var(--bbs-border);
+  padding: 10px;
+  border-radius: 10px;
+  background: var(--bbs-card-bg);
+  color: var(--bbs-text);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
 }
 
-.pdf-actions .download-btn {
-  background: #1769d1;
-
-  color: white;
+.resource-download-btn:hover {
+  border-color: var(--bbs-red);
+  color: var(--bbs-red);
 }
 
-.pdf-actions .download-btn:hover {
-  background: #0b4fa8;
-}
-
-
-/* ================= MOBILE ================= */
-
-@media (max-width: 700px) {
-
+@media (max-width: 900px) {
   .resource-hero {
-    padding: 50px 18px;
-
     flex-direction: column;
-
     text-align: center;
   }
 
-  .resource-hero h1 {
-    font-size: 37px;
+  .resource-grid {
+    grid-template-columns: 1fr;
   }
-
-  .resource-hero p {
-    font-size: 14px;
-  }
-
-  .resource-hero-icon {
-    width: 140px;
-    height: 140px;
-
-    font-size: 60px;
-  }
-
-  .resource-content {
-    padding: 60px 18px;
-  }
-
-  .resource-heading h2 {
-    font-size: 29px;
-  }
-
-  .pdf-card {
-    align-items: flex-start;
-
-    flex-wrap: wrap;
-
-    padding: 18px;
-  }
-
-  .pdf-info {
-    min-width: 0;
-  }
-
-  .pdf-actions {
-    width: 100%;
-
-    margin-left: 75px;
-  }
-
-  .pdf-actions button {
-    flex: 1;
-  }
-
-}
-/* ==================================================
-   HIDE RESOURCE HERO SECTION
-================================================== */
-
-.resource-page > .resource-hero {
-  display: none !important;
-}
-
-
-/* STUDY MATERIAL KO TOP PAR LAO */
-
-.resource-page .resource-content {
-  padding-top: 55px;
-}
-/* PDF ICON RED */
-
-.pdf-icon {
-  border-color: #ffd0d0 !important;
-}
-
-.pdf-icon::before {
-  color: #e53935 !important;
-}
-.creator-credit {
-  font-size: 20px !important;
-  font-weight: 600;
-  letter-spacing: 0.3px;
-}
-
-.creator-credit strong {
-  font-size: 25px !important;
-  font-weight: 800;
 }

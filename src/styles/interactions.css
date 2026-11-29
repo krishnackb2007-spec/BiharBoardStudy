@@ -1,0 +1,393 @@
+/* =========================================================
+   BIHARBOARDSTUDY — GLOBAL INTERACTIVE POP-UP ANIMATIONS
+   Desktop: smooth hover lift + scale + red glow
+   Mobile / Touch: smooth press pop + release spring-back
+   ========================================================= */
+
+/* Base smooth spring transitions across all interactive elements */
+.bbs-class-card,
+.bbs-subject-tile,
+.bbs-why-card,
+.bbs-accent-card,
+.bbs-res-card,
+.bbs-quick-pill,
+.bbs-smart-prep-card,
+#root .bb-resource-card,
+.class12-pyq-card,
+.class12-model-card,
+.class12-question-set-card,
+.bbs-stub-card,
+.admin-stat-card,
+.bbs-login-btn,
+.bbs-nav-link,
+.bbs-view-all,
+.bbs-res-btn,
+.bbs-back-pill,
+.bbs-hero-pill,
+.bbs-subhero-pill,
+.bbs-stub-btn-primary,
+.bbs-stub-btn-secondary,
+#root .bb-resource-view,
+#root .bb-resource-download,
+.resource-action-button,
+.resource-download-button,
+.auth-submit-btn,
+.auth-link-btn,
+.back-to-home-link,
+.admin-btn-primary,
+.admin-btn-edit,
+.admin-btn-delete,
+.admin-logout-btn,
+.bbs-instagram-btn,
+.bbs-theme-toggle,
+.bbs-menu-button,
+.bbs-nav-dropdown-item,
+.user-profile-btn,
+.user-dropdown-item,
+.bbs-social-btn,
+.bbs-footer-link,
+.auth-close-btn,
+.bbs-class-arrow-btn,
+.bbs-accent-arrow,
+.bbs-quick-pill-arrow {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease,
+    background-color 220ms ease,
+    color 220ms ease,
+    filter 220ms ease;
+}
+
+/* Keyboard accessibility focus ring */
+.bbs-class-card:focus-visible,
+.bbs-subject-tile:focus-visible,
+.bbs-accent-card:focus-visible,
+.bbs-res-card:focus-visible,
+.bbs-quick-pill:focus-visible,
+.bbs-login-btn:focus-visible,
+.bbs-nav-link:focus-visible,
+.bbs-view-all:focus-visible,
+.bbs-res-btn:focus-visible,
+.bbs-back-pill:focus-visible,
+.bbs-stub-btn-primary:focus-visible,
+.bbs-stub-btn-secondary:focus-visible,
+#root .bb-resource-view:focus-visible,
+#root .bb-resource-download:focus-visible,
+.resource-action-button:focus-visible,
+.resource-download-button:focus-visible,
+.bbs-instagram-btn:focus-visible,
+.bbs-theme-toggle:focus-visible,
+.bbs-menu-button:focus-visible,
+.bbs-social-btn:focus-visible,
+.bbs-footer-link:focus-visible,
+.auth-submit-btn:focus-visible {
+  outline: 2px solid rgba(230, 0, 18, 0.7);
+  outline-offset: 2px;
+}
+
+/* =========================================================
+   DESKTOP HOVER POP-UP (@media hover: hover)
+   ========================================================= */
+
+@media (hover: hover) and (pointer: fine) {
+  /* Cards, subject tiles & resource boxes */
+  .bbs-class-card:hover,
+  .bbs-subject-tile:hover,
+  .bbs-why-card:hover,
+  .bbs-accent-card:hover,
+  .bbs-res-card:hover,
+  .bbs-quick-pill:hover,
+  .bbs-smart-prep-card:hover,
+  #root .bb-resource-card:hover,
+  .class12-pyq-card:hover,
+  .class12-model-card:hover,
+  .class12-question-set-card:hover,
+  .admin-stat-card:hover {
+    transform: translateY(-4px) scale(1.024);
+    border-color: rgba(230, 0, 18, 0.52);
+    box-shadow:
+      0 14px 30px rgba(17, 17, 17, 0.09),
+      0 0 0 1px rgba(230, 0, 18, 0.2),
+      0 8px 22px rgba(230, 0, 18, 0.14);
+  }
+
+  .bbs-accent-card:hover {
+    border-left-color: var(--bbs-red);
+  }
+
+  .bbs-class-card--ten:hover {
+    box-shadow:
+      0 16px 34px rgba(230, 0, 18, 0.36),
+      0 0 0 1px rgba(255, 255, 255, 0.22);
+  }
+
+  .bbs-class-card--twelve:hover {
+    border-color: rgba(230, 0, 18, 0.55);
+    box-shadow:
+      0 16px 34px rgba(17, 17, 17, 0.34),
+      0 0 0 1px rgba(230, 0, 18, 0.35),
+      0 8px 22px rgba(230, 0, 18, 0.16);
+  }
+
+  /* Primary & secondary CTA buttons + navigation pills */
+  .bbs-login-btn:hover,
+  .bbs-nav-link:hover,
+  .bbs-res-btn:hover,
+  .bbs-back-pill:hover,
+  .bbs-hero-pill:hover,
+  .bbs-subhero-pill:hover,
+  .bbs-stub-btn-primary:hover,
+  .bbs-stub-btn-secondary:hover,
+  #root .bb-resource-view:hover,
+  #root .bb-resource-download:hover,
+  .resource-action-button:hover,
+  .resource-download-button:hover,
+  .auth-submit-btn:hover,
+  .admin-btn-primary:hover,
+  .admin-btn-edit:hover,
+  .admin-btn-delete:hover,
+  .admin-logout-btn:hover,
+  .user-profile-btn:hover {
+    transform: translateY(-2.5px) scale(1.032);
+    box-shadow:
+      0 10px 22px rgba(230, 0, 18, 0.22),
+      0 0 0 1px rgba(230, 0, 18, 0.24);
+  }
+
+  .bbs-back-pill:hover,
+  .bbs-hero-pill:hover,
+  .bbs-subhero-pill:hover,
+  .bbs-stub-btn-secondary:hover,
+  #root .bb-resource-download:hover,
+  .resource-download-button:hover,
+  .user-profile-btn:hover {
+    border-color: rgba(230, 0, 18, 0.55);
+  }
+
+  /* Icon & link micro-pop */
+  .bbs-instagram-btn:hover,
+  .bbs-theme-toggle:hover,
+  .bbs-social-btn:hover,
+  .auth-close-btn:hover {
+    transform: translateY(-2px) scale(1.04);
+    box-shadow: 0 8px 18px rgba(230, 0, 18, 0.24);
+  }
+
+  .bbs-view-all:hover,
+  .auth-link-btn:hover,
+  .back-to-home-link:hover {
+    transform: translateX(3px) scale(1.03);
+  }
+
+  .bbs-footer-link:hover {
+    transform: translateX(4px) scale(1.02);
+  }
+
+  .bbs-nav-dropdown-item:hover,
+  .user-dropdown-item:hover {
+    transform: translateX(3px) scale(1.015);
+  }
+
+  /* Subtle mouse press feedback on desktop */
+  .bbs-class-card:active,
+  .bbs-subject-tile:active,
+  .bbs-why-card:active,
+  .bbs-accent-card:active,
+  .bbs-res-card:active,
+  .bbs-quick-pill:active,
+  .bbs-smart-prep-card:active,
+  #root .bb-resource-card:active,
+  .class12-pyq-card:active,
+  .class12-model-card:active,
+  .class12-question-set-card:active,
+  .bbs-login-btn:active,
+  .bbs-nav-link:active,
+  .bbs-res-btn:active,
+  .bbs-back-pill:active,
+  .bbs-stub-btn-primary:active,
+  .bbs-stub-btn-secondary:active,
+  #root .bb-resource-view:active,
+  #root .bb-resource-download:active,
+  .resource-action-button:active,
+  .resource-download-button:active,
+  .auth-submit-btn:active,
+  .bbs-instagram-btn:active,
+  .bbs-theme-toggle:active,
+  .bbs-social-btn:active {
+    transform: translateY(-1px) scale(1.01);
+    transition-duration: 110ms;
+  }
+}
+
+/* =========================================================
+   MOBILE / TOUCH POP-UP ON PRESS (:active)
+   Smooth spring return when finger releases
+   ========================================================= */
+
+@media (hover: none), (pointer: coarse) {
+  .bbs-class-card:active,
+  .bbs-subject-tile:active,
+  .bbs-why-card:active,
+  .bbs-accent-card:active,
+  .bbs-res-card:active,
+  .bbs-quick-pill:active,
+  .bbs-smart-prep-card:active,
+  #root .bb-resource-card:active,
+  .class12-pyq-card:active,
+  .class12-model-card:active,
+  .class12-question-set-card:active,
+  .admin-stat-card:active {
+    transform: translateY(-4px) scale(1.028);
+    border-color: rgba(230, 0, 18, 0.65);
+    box-shadow:
+      0 14px 30px rgba(17, 17, 17, 0.12),
+      0 0 0 1.5px rgba(230, 0, 18, 0.34),
+      0 8px 24px rgba(230, 0, 18, 0.18);
+    transition-duration: 140ms;
+  }
+
+  .bbs-accent-card:active {
+    border-left-color: var(--bbs-red);
+  }
+
+  .bbs-class-card--ten:active {
+    box-shadow:
+      0 16px 34px rgba(230, 0, 18, 0.42),
+      0 0 0 1.5px rgba(255, 255, 255, 0.3);
+  }
+
+  .bbs-class-card--twelve:active {
+    border-color: rgba(230, 0, 18, 0.7);
+    box-shadow:
+      0 16px 34px rgba(17, 17, 17, 0.38),
+      0 0 0 1.5px rgba(230, 0, 18, 0.42);
+  }
+
+  .bbs-login-btn:active,
+  .bbs-nav-link:active,
+  .bbs-res-btn:active,
+  .bbs-back-pill:active,
+  .bbs-hero-pill:active,
+  .bbs-subhero-pill:active,
+  .bbs-stub-btn-primary:active,
+  .bbs-stub-btn-secondary:active,
+  #root .bb-resource-view:active,
+  #root .bb-resource-download:active,
+  .resource-action-button:active,
+  .resource-download-button:active,
+  .auth-submit-btn:active,
+  .admin-btn-primary:active,
+  .admin-btn-edit:active,
+  .admin-btn-delete:active,
+  .admin-logout-btn:active,
+  .user-profile-btn:active {
+    transform: translateY(-2.5px) scale(1.038);
+    border-color: rgba(230, 0, 18, 0.65);
+    box-shadow:
+      0 10px 24px rgba(230, 0, 18, 0.28),
+      0 0 0 1.5px rgba(230, 0, 18, 0.32);
+    transition-duration: 130ms;
+  }
+
+  .bbs-instagram-btn:active,
+  .bbs-theme-toggle:active,
+  .bbs-menu-button:active,
+  .bbs-social-btn:active,
+  .auth-close-btn:active,
+  .bbs-class-arrow-btn:active,
+  .bbs-accent-arrow:active,
+  .bbs-quick-pill-arrow:active {
+    transform: translateY(-2px) scale(1.04);
+    box-shadow: 0 8px 18px rgba(230, 0, 18, 0.26);
+    transition-duration: 130ms;
+  }
+
+  .bbs-view-all:active,
+  .auth-link-btn:active,
+  .back-to-home-link:active,
+  .bbs-footer-link:active,
+  .bbs-nav-dropdown-item:active,
+  .user-dropdown-item:active {
+    transform: scale(1.028);
+    color: #e60012;
+    transition-duration: 130ms;
+  }
+}
+
+/* =========================================================
+   DARK MODE GLOW REFINEMENT
+   ========================================================= */
+
+@media (hover: hover) and (pointer: fine) {
+  :root[data-bbs-theme="dark"] .bbs-subject-tile:hover,
+  :root[data-bbs-theme="dark"] .bbs-why-card:hover,
+  :root[data-bbs-theme="dark"] .bbs-accent-card:hover,
+  :root[data-bbs-theme="dark"] .bbs-res-card:hover,
+  :root[data-bbs-theme="dark"] .bbs-quick-pill:hover,
+  :root[data-bbs-theme="dark"] .bbs-smart-prep-card:hover,
+  :root[data-bbs-theme="dark"] #root .bb-resource-card:hover,
+  :root[data-bbs-theme="dark"] .class12-pyq-card:hover,
+  :root[data-bbs-theme="dark"] .class12-model-card:hover,
+  :root[data-bbs-theme="dark"] .class12-question-set-card:hover,
+  :root[data-bbs-theme="dark"] .admin-stat-card:hover {
+    box-shadow:
+      0 16px 36px rgba(0, 0, 0, 0.5),
+      0 0 0 1px rgba(230, 0, 18, 0.42),
+      0 8px 22px rgba(230, 0, 18, 0.2);
+  }
+}
+
+/* =========================================================
+   REDUCED MOTION ACCESSIBILITY
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .bbs-class-card,
+  .bbs-subject-tile,
+  .bbs-why-card,
+  .bbs-accent-card,
+  .bbs-res-card,
+  .bbs-quick-pill,
+  .bbs-smart-prep-card,
+  #root .bb-resource-card,
+  .class12-pyq-card,
+  .class12-model-card,
+  .class12-question-set-card,
+  .bbs-stub-card,
+  .admin-stat-card,
+  .bbs-login-btn,
+  .bbs-nav-link,
+  .bbs-view-all,
+  .bbs-res-btn,
+  .bbs-back-pill,
+  .bbs-hero-pill,
+  .bbs-subhero-pill,
+  .bbs-stub-btn-primary,
+  .bbs-stub-btn-secondary,
+  #root .bb-resource-view,
+  #root .bb-resource-download,
+  .resource-action-button,
+  .resource-download-button,
+  .auth-submit-btn,
+  .auth-link-btn,
+  .back-to-home-link,
+  .admin-btn-primary,
+  .admin-btn-edit,
+  .admin-btn-delete,
+  .admin-logout-btn,
+  .bbs-instagram-btn,
+  .bbs-theme-toggle,
+  .bbs-menu-button,
+  .bbs-nav-dropdown-item,
+  .user-profile-btn,
+  .user-dropdown-item,
+  .bbs-social-btn,
+  .bbs-footer-link,
+  .auth-close-btn {
+    transition: none !important;
+    transform: none !important;
+  }
+}

@@ -1,6 +1,10 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { supabase } from "../lib/supabaseClient";
+import { UiIcon } from "../components/SubjectIcons";
+import SubjectHeroVisual from "../components/SubjectHeroVisual";
+import DarkPrepTipBanner from "../components/DarkPrepTipBanner";
+import QuickResourceStrip from "../components/QuickResourceStrip";
 import "./Resource.css";
 
 function Resource() {
@@ -56,7 +60,21 @@ function Resource() {
   // ==================================================
   // LOAD RESOURCES
   // ==================================================
+  // ==========================================
+// DOWNLOAD PDF
+// ==========================================
+const downloadAPDF = (fileUrl, fileName) => {
+  if (!fileUrl) return;
 
+  const separator = fileUrl.includes("?") ? "&" : "?";
+
+  const downloadUrl =
+    `${fileUrl}${separator}download=${encodeURIComponent(
+      `${fileName || "BiharBoardStudy"}.pdf`
+    )}`;
+
+  window.open(downloadUrl, "_blank");
+};
   useEffect(() => {
     const loadResources = async () => {
       setLoading(true);
@@ -231,20 +249,20 @@ function Resource() {
         <style>{`
           .bb-resource-loading {
             min-height: 100vh;
-            background: #f5f9ff;
+            background: var(--bbs-soft);
             display: flex;
             align-items: center;
             justify-content: center;
             flex-direction: column;
-            color: #14213d;
+            color: var(--bbs-text);
             font-family: inherit;
           }
 
           .bb-resource-spinner {
             width: 42px;
             height: 42px;
-            border: 4px solid #dbe9ff;
-            border-top-color: #2864e8;
+            border: 4px solid var(--bbs-red-tint);
+            border-top-color: #e50914;
             border-radius: 50%;
             animation: bbSpin 0.8s linear infinite;
             margin-bottom: 18px;
@@ -279,8 +297,8 @@ function Resource() {
 
         .bb-resource-page {
           min-height: 100vh;
-          background: #f5f9ff;
-          color: #111827;
+          background: var(--bbs-soft);
+          color: var(--bbs-text);
           font-family: inherit;
         }
 
@@ -290,13 +308,10 @@ function Resource() {
         ============================================ */
 
         .bb-resource-hero {
-          min-height: 310px;
-          padding: 32px 30px 65px;
-          background: linear-gradient(
-            180deg,
-            #f4f9ff 0%,
-            #edf5ff 100%
-          );
+          min-height: 290px;
+          padding: 36px 24px 52px;
+          background: var(--bbs-white);
+          border-bottom: 1px solid var(--bbs-border);
 
           display: flex;
           flex-direction: column;
@@ -316,52 +331,52 @@ function Resource() {
           display: flex;
           align-items: center;
           justify-content: center;
-          gap: 10px;
-          margin-bottom: 38px;
+          gap: 12px;
+          margin-bottom: 26px;
         }
 
         .bb-resource-back {
-          border: none;
-          background: white;
-          color: #2864e8;
+          border: 1px solid var(--bbs-border);
+          background: var(--bbs-card-bg);
+          color: var(--bbs-text);
 
-          padding: 14px 24px;
+          padding: 11px 20px;
 
-          border-radius: 16px;
+          border-radius: 12px;
 
-          font-size: 14px;
+          font-size: 13.5px;
           font-weight: 700;
 
           cursor: pointer;
 
-          box-shadow:
-            0 8px 25px rgba(30, 70, 130, 0.08);
+          box-shadow: var(--bbs-shadow);
 
-          transition: 0.25s ease;
+          transition: 0.2s ease;
         }
 
         .bb-resource-back:hover {
-          transform: translateY(-2px);
-          box-shadow:
-            0 12px 28px rgba(30, 70, 130, 0.13);
+          transform: translateX(-2px);
+          border-color: #e50914;
+          color: #e50914;
         }
 
         .bb-resource-badge {
           display: inline-flex;
           align-items: center;
 
-          padding: 11px 18px;
+          padding: 9px 16px;
 
-          border-radius: 50px;
+          border-radius: 999px;
 
-          background: #e8f1ff;
+          background: var(--bbs-red-tint);
+          border: 1px solid var(--bbs-red-border);
 
-          color: #2864e8;
+          color: #e50914;
 
-          font-size: 12px;
+          font-size: 11.5px;
           font-weight: 800;
 
-          letter-spacing: 0.5px;
+          letter-spacing: 0.6px;
         }
 
 
@@ -372,23 +387,23 @@ function Resource() {
         .bb-resource-title {
           margin: 0;
 
-          color: #111827;
+          color: var(--bbs-text);
 
-          font-size: clamp(42px, 5vw, 68px);
+          font-size: clamp(32px, 4.6vw, 54px);
 
-          font-weight: 800;
+          font-weight: 900;
 
-          line-height: 1.05;
+          line-height: 1.08;
 
-          letter-spacing: -2px;
+          letter-spacing: -1.4px;
         }
 
         .bb-resource-description {
-          margin: 22px 0 0;
+          margin: 14px 0 0;
 
-          color: #5e7696;
+          color: var(--bbs-text-secondary);
 
-          font-size: 18px;
+          font-size: 16px;
 
           line-height: 1.6;
         }
@@ -399,11 +414,11 @@ function Resource() {
         ============================================ */
 
         .bb-resource-content {
-          max-width: 1390px;
+          max-width: 1240px;
 
           margin: 0 auto;
 
-          padding: 0 35px 60px;
+          padding: 34px 20px 60px;
 
           box-sizing: border-box;
         }
@@ -419,9 +434,7 @@ function Resource() {
           grid-template-columns:
             repeat(2, minmax(0, 1fr));
 
-          gap: 25px;
-
-          margin-top: -1px;
+          gap: 20px;
         }
 
 
@@ -430,39 +443,37 @@ function Resource() {
         ============================================ */
 
         .bb-resource-card {
-          min-height: 165px;
+          min-height: 150px;
 
-          background: white;
+          background: var(--bbs-card-bg);
 
-          border: 1px solid #dfe8f3;
+          border: 1px solid var(--bbs-border);
 
-          border-radius: 25px;
+          border-radius: 18px;
 
-          padding: 30px 27px;
+          padding: 24px 22px;
 
           display: flex;
           align-items: center;
 
-          gap: 22px;
+          gap: 18px;
 
           box-sizing: border-box;
 
-          box-shadow:
-            0 12px 35px rgba(35, 75, 125, 0.06);
+          box-shadow: var(--bbs-shadow);
 
           transition:
-            transform 0.25s ease,
-            box-shadow 0.25s ease,
-            border-color 0.25s ease;
+            transform 0.22s ease,
+            box-shadow 0.22s ease,
+            border-color 0.22s ease;
         }
 
         .bb-resource-card:hover {
           transform: translateY(-4px);
 
-          border-color: #c8dafa;
+          border-color: #e50914;
 
-          box-shadow:
-            0 18px 40px rgba(35, 75, 125, 0.11);
+          box-shadow: var(--bbs-shadow-hover);
         }
 
 
@@ -471,23 +482,24 @@ function Resource() {
         ============================================ */
 
         .bb-resource-number {
-          width: 100px;
-          height: 100px;
+          width: 78px;
+          height: 78px;
 
           flex-shrink: 0;
 
-          border-radius: 23px;
+          border-radius: 16px;
 
-          background: #edf4ff;
+          background: var(--bbs-red-tint);
+          border: 1px solid var(--bbs-red-border);
 
           display: flex;
           align-items: center;
           justify-content: center;
 
-          color: #2864e8;
+          color: #e50914;
 
-          font-size: 28px;
-          font-weight: 800;
+          font-size: 25px;
+          font-weight: 900;
         }
 
 
@@ -504,25 +516,26 @@ function Resource() {
         .bb-resource-info-badge {
           display: block;
 
-          margin-bottom: 9px;
+          margin-bottom: 6px;
 
-          color: #2864e8;
+          color: #e50914;
 
-          font-size: 12px;
+          font-size: 11px;
 
           font-weight: 800;
 
-          letter-spacing: 0.4px;
+          letter-spacing: 0.6px;
+          text-transform: uppercase;
         }
 
         .bb-resource-info h3 {
           margin: 0;
 
-          color: #111827;
+          color: var(--bbs-text);
 
-          font-size: 20px;
+          font-size: 18px;
 
-          font-weight: 800;
+          font-weight: 850;
 
           line-height: 1.3;
 
@@ -530,13 +543,13 @@ function Resource() {
         }
 
         .bb-resource-info p {
-          margin: 8px 0 0;
+          margin: 6px 0 0;
 
-          color: #7890ad;
+          color: var(--bbs-text-secondary);
 
           font-size: 13px;
 
-          line-height: 1.4;
+          line-height: 1.45;
         }
 
 
@@ -556,11 +569,11 @@ function Resource() {
 
         .bb-resource-view,
         .bb-resource-download {
-          height: 46px;
+          height: 42px;
 
-          padding: 0 18px;
+          padding: 0 16px;
 
-          border-radius: 13px;
+          border-radius: 10px;
 
           font-size: 13px;
 
@@ -568,38 +581,43 @@ function Resource() {
 
           cursor: pointer;
 
-          transition: 0.25s ease;
+          transition: 0.2s ease;
 
           white-space: nowrap;
+
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          text-decoration: none;
         }
 
         .bb-resource-view {
           border: none;
 
-          background: #2864e8;
+          background: linear-gradient(135deg, #e50914, #b80008);
 
-          color: white;
+          color: #ffffff;
 
-          box-shadow:
-            0 8px 18px rgba(40, 100, 232, 0.18);
+          box-shadow: 0 8px 18px rgba(229, 9, 20, 0.22);
         }
 
         .bb-resource-view:hover {
-          background: #1753d2;
-
           transform: translateY(-2px);
+          box-shadow: 0 12px 24px rgba(229, 9, 20, 0.32);
         }
 
         .bb-resource-download {
-          border: 1.5px solid #2864e8;
+          border: 1.5px solid var(--bbs-border);
 
-          background: white;
+          background: var(--bbs-card-bg);
 
-          color: #2864e8;
+          color: var(--bbs-text);
         }
 
         .bb-resource-download:hover {
-          background: #edf4ff;
+          border-color: #e50914;
+          color: #e50914;
+          background: var(--bbs-red-tint);
 
           transform: translateY(-2px);
         }
@@ -619,19 +637,19 @@ function Resource() {
         .bb-resource-error {
           max-width: 700px;
 
-          margin: 40px auto;
+          margin: 30px auto;
 
-          padding: 30px;
+          padding: 28px;
 
           text-align: center;
 
-          background: white;
+          background: var(--bbs-card-bg);
 
-          border: 1px solid #ffd4d4;
+          border: 1px solid var(--bbs-red-border);
 
-          border-radius: 20px;
+          border-radius: 18px;
 
-          color: #d32f2f;
+          color: #e50914;
         }
 
         .bb-resource-error h3 {
@@ -641,21 +659,21 @@ function Resource() {
         .bb-resource-error p {
           margin: 0 0 18px;
 
-          color: #777;
+          color: var(--bbs-text-secondary);
         }
 
         .bb-resource-error button {
           border: none;
 
-          background: #2864e8;
+          background: linear-gradient(135deg, #e50914, #b80008);
 
-          color: white;
+          color: #ffffff;
 
           padding: 11px 20px;
 
           border-radius: 10px;
 
-          font-weight: 700;
+          font-weight: 800;
 
           cursor: pointer;
         }
@@ -668,34 +686,43 @@ function Resource() {
         .bb-resource-empty {
           max-width: 700px;
 
-          margin: 50px auto;
+          margin: 40px auto;
 
           padding: 45px 25px;
 
           text-align: center;
 
-          background: white;
+          background: var(--bbs-card-bg);
 
-          border-radius: 22px;
+          border-radius: 20px;
 
-          border: 1px solid #e1e9f3;
+          border: 1px solid var(--bbs-border);
+
+          box-shadow: var(--bbs-shadow);
         }
 
         .bb-resource-empty-icon {
-          font-size: 45px;
-          margin-bottom: 10px;
+          width: 68px;
+          height: 68px;
+          margin: 0 auto 14px;
+          border-radius: 18px;
+          background: var(--bbs-red-tint);
+          border: 1px solid var(--bbs-red-border);
+          display: flex;
+          align-items: center;
+          justify-content: center;
         }
 
         .bb-resource-empty h3 {
           margin: 0 0 8px;
 
-          color: #14213d;
+          color: var(--bbs-text);
         }
 
         .bb-resource-empty p {
           margin: 0;
 
-          color: #71839a;
+          color: var(--bbs-text-secondary);
         }
 
 
@@ -719,34 +746,27 @@ function Resource() {
         @media (max-width: 650px) {
 
           .bb-resource-hero {
-            min-height: 270px;
-
-            padding:
-              25px
-              18px
-              50px;
+            min-height: 240px;
+            padding: 28px 16px 38px;
           }
 
           .bb-resource-top {
-            margin-bottom: 30px;
-
+            margin-bottom: 22px;
             flex-wrap: wrap;
           }
 
           .bb-resource-back {
-            padding: 12px 18px;
+            padding: 9px 15px;
           }
 
           .bb-resource-badge {
-            padding: 10px 14px;
-
-            font-size: 10px;
+            padding: 8px 13px;
+            font-size: 10.5px;
           }
 
           .bb-resource-title {
-            font-size: 40px;
-
-            letter-spacing: -1.2px;
+            font-size: 32px;
+            letter-spacing: -0.8px;
           }
 
           .bb-resource-description {
@@ -754,35 +774,28 @@ function Resource() {
           }
 
           .bb-resource-content {
-            padding:
-              0
-              15px
-              40px;
+            padding: 24px 14px 40px;
           }
 
           .bb-resource-card {
-            padding: 20px;
-
+            padding: 18px;
             flex-wrap: wrap;
-
-            gap: 17px;
+            gap: 14px;
           }
 
           .bb-resource-number {
-            width: 65px;
-            height: 65px;
-
-            border-radius: 18px;
-
-            font-size: 21px;
+            width: 58px;
+            height: 58px;
+            border-radius: 14px;
+            font-size: 20px;
           }
 
           .bb-resource-info {
-            width: calc(100% - 82px);
+            width: calc(100% - 74px);
           }
 
           .bb-resource-info h3 {
-            font-size: 17px;
+            font-size: 16.5px;
           }
 
           .bb-resource-actions {
@@ -792,7 +805,6 @@ function Resource() {
           .bb-resource-view,
           .bb-resource-download {
             flex: 1;
-
             padding: 0 10px;
           }
 
@@ -800,39 +812,74 @@ function Resource() {
 
       `}</style>
 
-      <main className="bb-resource-page">
-
+      <main className="bbs-page bb-resource-page">
         {/* ==========================================
-            HERO
+            MASTER RESOURCE HERO
         ========================================== */}
+        <section className="bbs-subhero">
+          <div className="bbs-subhero-curve-left" aria-hidden="true" />
+          <div className="bbs-subhero-curve-right" aria-hidden="true" />
+          <img
+            src="/images/bseb-building.jpg"
+            alt=""
+            aria-hidden="true"
+            className="bbs-subhero-building"
+          />
 
-        <section className="bb-resource-hero">
+          <div className="bbs-wrap">
+            <div className="bbs-subhero-grid">
+              <div>
+                <button
+                  type="button"
+                  className="bbs-back-pill"
+                  onClick={handleBack}
+                >
+                  ← Back to {subjectName || "Subject"}
+                </button>
 
-          <div className="bb-resource-top">
+                <div>
+                  <span className="bbs-subhero-badge">
+                    <UiIcon name="book" size={14} color="#FFFFFF" />
+                    <span>{currentResource.badge}</span>
+                  </span>
+                </div>
 
-            <button
-              className="bb-resource-back"
-              onClick={handleBack}
-            >
-              ← Back to {subjectName || "Subject"}
-            </button>
+                <h1 className="bbs-subhero-title">
+                  {subjectName}{" "}
+                  <span className="bbs-red-underline">
+                    {currentResource.title}
+                  </span>
+                </h1>
 
-            <span className="bb-resource-badge">
-              {currentResource.badge}
-            </span>
+                <p className="bbs-subhero-subtitle">
+                  {currentResource.description}
+                </p>
 
+                <div className="bbs-subhero-pills">
+                  <div className="bbs-subhero-pill">
+                    <UiIcon name="shield" size={14} color="#E60012" />
+                    <span>Bihar Board Focused</span>
+                  </div>
+                  <div className="bbs-subhero-pill">
+                    <UiIcon name="check" size={14} color="#E60012" />
+                    <span>Chapter Wise Material</span>
+                  </div>
+                  <div className="bbs-subhero-pill">
+                    <UiIcon name="book" size={14} color="#E60012" />
+                    <span>Free &amp; Easy Access</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="bbs-subhero-visual">
+                <SubjectHeroVisual
+                  variant={subject}
+                  label={subjectName || currentResource.title}
+                />
+              </div>
+            </div>
           </div>
-
-          <h1 className="bb-resource-title">
-            {subjectName} {currentResource.title}
-          </h1>
-
-          <p className="bb-resource-description">
-            {currentResource.description}
-          </p>
-
         </section>
-
 
         {/* ==========================================
             PDF CONTENT
@@ -869,7 +916,7 @@ function Resource() {
             <div className="bb-resource-empty">
 
               <div className="bb-resource-empty-icon">
-                📂
+                <UiIcon name="folder" size={34} color="#E50914" />
               </div>
 
               <h3>
@@ -943,19 +990,20 @@ function Resource() {
                       View PDF →
                     </button>
 
-                    <button
-                      className="bb-resource-download"
-                      onClick={() =>
-                        downloadPDF(
-                          resource.file_url,
-                          resource.title
-                        )
-                      }
-                      disabled={!resource.file_url}
-                    >
-                      Download
-                    </button>
-
+<a
+  className="bb-resource-download"
+  href={
+    resource.file_url
+      ? `${resource.file_url}${
+          resource.file_url.includes("?") ? "&" : "?"
+        }download=${encodeURIComponent(
+          `${resource.title || "BiharBoardStudy"}.pdf`
+        )}`
+      : "#"
+  }
+>
+  Download
+</a>  
                   </div>
 
                 </article>
@@ -967,6 +1015,12 @@ function Resource() {
 
         </section>
 
+        <DarkPrepTipBanner />
+
+        <QuickResourceStrip
+          basePath={`/class-10/${subject}`}
+          subjectLabel={subjectName || "Class 10"}
+        />
       </main>
     </>
   );

@@ -1,225 +1,134 @@
 import { useNavigate } from "react-router-dom";
-import "./Class12.css";
+import { SubjectIcon, UiIcon } from "../components/SubjectIcons";
+import SubjectHeroVisual from "../components/SubjectHeroVisual";
+import SmartPrepSection from "../components/SmartPrepSection";
+import KalamQuoteBanner from "../components/KalamQuoteBanner";
 
 function Class12() {
   const navigate = useNavigate();
 
+  const streams = [
+    {
+      name: "Science",
+      iconKey: "science",
+      path: "/class-12/science",
+      description:
+        "Physics, Chemistry, Mathematics, Biology aur Science stream ke study resources.",
+    },
+    {
+      name: "Commerce",
+      iconKey: "accountancy",
+      path: "/class-12/commerce",
+      description:
+        "Accountancy, Business Studies, Economics aur Commerce stream ke study resources.",
+    },
+    {
+      name: "Arts",
+      iconKey: "arts",
+      path: "/class-12/arts",
+      description:
+        "History, Political Science, Geography aur Arts stream ke study resources.",
+    },
+  ];
+
   return (
-    <div className="class12-page">
+    <main className="bbs-page">
+      {/* ================= HERO ================= */}
+      <section className="bbs-subhero">
+        <div className="bbs-subhero-curve-left" aria-hidden="true" />
+        <div className="bbs-subhero-curve-right" aria-hidden="true" />
+        <img
+          src="/images/bseb-building.jpg"
+          alt=""
+          aria-hidden="true"
+          className="bbs-subhero-building"
+        />
 
-      {/* ================= HEADER ================= */}
-      <section className="class12-header">
+        <div className="bbs-wrap">
+          <div className="bbs-subhero-grid">
+            <div>
+              <button
+                type="button"
+                className="bbs-back-pill"
+                onClick={() => navigate("/")}
+              >
+                ← Back to Home
+              </button>
 
-        <button
-          className="class12-back"
-          onClick={() => navigate("/")}
-        >
-          ← Back to Home
-        </button>
+              <div>
+                <span className="bbs-subhero-badge">
+                  <UiIcon name="graduation" size={14} color="#FFFFFF" />
+                  <span>BIHAR BOARD • CLASS 12 STREAMS</span>
+                </span>
+              </div>
 
-        <div className="class12-badge">
-          🎓 BIHAR BOARD • CLASS 12
-        </div>
+              <h1 className="bbs-subhero-title">
+                Choose Your{" "}
+                <span className="bbs-red-underline">Stream</span>
+              </h1>
 
-        <h1>
-          Class 12 <span>Exam Preparation</span>
-        </h1>
-
-        <p>
-          Science, Commerce aur Arts students ke liye
-          Bihar Board study resources ek jagah.
-        </p>
-
-      </section>
-
-
-      {/* ================= STREAMS ================= */}
-      <section className="streams-section">
-
-        <div className="streams-heading">
-          <h2>Choose Your Stream</h2>
-
-          <p>
-            Apni stream select karke preparation start karein.
-          </p>
-        </div>
-
-
-        <div className="streams-grid">
-
-
-          {/* ================= SCIENCE ================= */}
-          <div
-            className="stream-card science-card"
-            onClick={() => navigate("/class-12/science")}
-          >
-
-            <div className="stream-icon">
-              🔬
-            </div>
-
-            <div className="stream-content">
-
-              <span className="stream-label">
-                CLASS 12
-              </span>
-
-              <h3>
-                Science
-              </h3>
-
-              <p>
-                Physics, Chemistry, Mathematics, Biology
-                aur Science stream ke study resources.
+              <p className="bbs-subhero-subtitle">
+                Science, Commerce aur Arts students ke liye Bihar Board Class 12
+                study resources ek hi jagah.
               </p>
-
             </div>
 
-            <div className="stream-arrow">
-              Explore →
+            <div className="bbs-subhero-visual">
+              <SubjectHeroVisual variant="class12" />
             </div>
-
           </div>
 
-
-          {/* ================= COMMERCE ================= */}
-          <div
-            className="stream-card commerce-card"
-            onClick={() => navigate("/class-12/commerce")}
-          >
-
-            <div className="stream-icon">
-              📊
-            </div>
-
-            <div className="stream-content">
-
-              <span className="stream-label">
-                CLASS 12
-              </span>
-
-              <h3>
-                Commerce
-              </h3>
-
-              <p>
-                Accountancy, Business Studies, Economics
-                aur Commerce stream ke study resources.
-              </p>
-
-            </div>
-
-            <div className="stream-arrow">
-              Explore →
-            </div>
-
+          <div className="bbs-book-divider" aria-hidden="true">
+            <span />
+            <UiIcon name="book" size={22} color="#E60012" />
+            <span />
           </div>
-
-
-          {/* ================= ARTS ================= */}
-          <div
-            className="stream-card arts-card"
-            onClick={() => navigate("/class-12/arts")}
-          >
-
-            <div className="stream-icon">
-              🎨
-            </div>
-
-            <div className="stream-content">
-
-              <span className="stream-label">
-                CLASS 12
-              </span>
-
-              <h3>
-                Arts
-              </h3>
-
-              <p>
-                History, Political Science, Geography
-                aur Arts stream ke study resources.
-              </p>
-
-            </div>
-
-            <div className="stream-arrow">
-              Explore →
-            </div>
-
-          </div>
-
-
         </div>
-
       </section>
 
+      {/* ================= STREAM CARDS ================= */}
+      <section className="bbs-cards-section">
+        <div className="bbs-wrap">
+          <div className="bbs-accent-grid-3">
+            {streams.map((stream) => (
+              <div
+                key={stream.name}
+                className="bbs-accent-card"
+                onClick={() => navigate(stream.path)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    navigate(stream.path);
+                  }
+                }}
+              >
+                <div className="bbs-accent-icon">
+                  <SubjectIcon name={stream.iconKey} size={46} />
+                </div>
 
-      {/* ================= RESOURCES ================= */}
-      <section className="class12-resources">
+                <div className="bbs-accent-body">
+                  <span className="bbs-accent-label">CLASS 12 STREAM</span>
+                  <h3>{stream.name}</h3>
+                  <p>{stream.description}</p>
+                </div>
 
-        <div className="resources-heading">
-
-          <span>
-            📚
-          </span>
-
-          <div>
-            <h2>
-              Complete Exam Resources
-            </h2>
-
-            <p>
-              Har stream ke subjects ke liye important
-              Bihar Board preparation material.
-            </p>
+                <div className="bbs-accent-arrow" aria-hidden="true">
+                  <UiIcon name="arrowRight" size={16} />
+                </div>
+              </div>
+            ))}
           </div>
-
         </div>
-
-
-        <div className="resource-mini-grid">
-
-          <div className="resource-mini-card">
-            <strong>10 Years</strong>
-            <span>Previous Year Questions</span>
-          </div>
-
-          <div className="resource-mini-card">
-            <strong>5</strong>
-            <span>Model Papers</span>
-          </div>
-
-          <div className="resource-mini-card">
-            <strong>200</strong>
-            <span>Objective Questions</span>
-          </div>
-
-          <div className="resource-mini-card">
-            <strong>50</strong>
-            <span>Subjective Questions</span>
-          </div>
-
-        </div>
-
       </section>
 
+      {/* ================= SMART PREPARATION ================= */}
+      <SmartPrepSection />
 
-      {/* ================= FOOTER NOTE ================= */}
-      <section className="class12-note">
-
-        <div>
-          <span>💡</span>
-
-          <p>
-            Apni stream select karein aur Bihar Board
-            Class 12 preparation ko systematically start karein.
-          </p>
-        </div>
-
-      </section>
-
-    </div>
+      {/* ================= APJ ABDUL KALAM QUOTE ================= */}
+      <KalamQuoteBanner />
+    </main>
   );
 }
 

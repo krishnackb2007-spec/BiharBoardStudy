@@ -1,0 +1,670 @@
+/* =========================================================
+   BIHARBOARDSTUDY — NAVBAR (RED + WHITE + BLACK)
+   ========================================================= */
+
+.bbs-navbar {
+  width: 100%;
+  height: 70px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.97);
+  border-bottom: 1px solid #eeeeee;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 2px 14px rgba(17, 17, 17, 0.04);
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.bbs-navbar-container {
+  width: min(1240px, calc(100% - 32px));
+  height: 100%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* ================= BRAND ================= */
+
+.bbs-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.bbs-brand-icon {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.bbs-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+.bbs-brand-main {
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: -0.6px;
+  color: #111111;
+}
+
+.bbs-brand-main span {
+  color: #e50914;
+}
+
+.bbs-brand-sub {
+  margin-top: 2px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #666666;
+  letter-spacing: 0.1px;
+}
+
+.bbs-brand-divider {
+  width: 1px;
+  height: 28px;
+  background: #e2e2e2;
+  margin: 0 2px;
+  flex-shrink: 0;
+}
+
+:root[data-bbs-theme="dark"] .bbs-brand-divider {
+  background: #2f2f2f;
+}
+
+/* ================= NAV LINKS ================= */
+
+.bbs-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.bbs-nav-item-wrap {
+  position: relative;
+}
+
+.bbs-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #111111;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.bbs-nav-link svg {
+  flex-shrink: 0;
+}
+
+.bbs-nav-link:hover {
+  color: #e50914;
+  background: #fff5f5;
+}
+
+.bbs-nav-link.active {
+  background: linear-gradient(135deg, #e50914, #b80008);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(229, 9, 20, 0.24);
+}
+
+.bbs-nav-link.active:hover {
+  color: #ffffff;
+  background: linear-gradient(135deg, #e50914, #b80008);
+}
+
+.bbs-nav-chevron {
+  transition: transform 0.2s ease;
+  opacity: 0.75;
+}
+
+.bbs-nav-chevron.open {
+  transform: rotate(180deg);
+}
+
+/* ================= DROPDOWN MENU ================= */
+
+.bbs-nav-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: 215px;
+  background: #ffffff;
+  border: 1px solid #eeeeee;
+  border-radius: 12px;
+  padding: 6px;
+  box-shadow: 0 14px 32px rgba(17, 17, 17, 0.12);
+  z-index: 1100;
+  animation: bbsDropFade 0.16s ease;
+}
+
+@keyframes bbsDropFade {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.bbs-nav-dropdown-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 12px;
+  border: none;
+  background: transparent;
+  border-radius: 8px;
+  color: #111111;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.bbs-nav-dropdown-item:hover {
+  background: #fff2f2;
+  color: #e50914;
+}
+
+.bbs-nav-dropdown-divider {
+  height: 1px;
+  background: #eeeeee;
+  margin: 4px 6px;
+}
+
+/* ================= RIGHT ACTIONS ================= */
+
+.bbs-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.bbs-instagram-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid #222222;
+  background: #ffffff;
+  color: #e50914;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.bbs-instagram-btn:hover {
+  background: #e50914;
+  border-color: #e50914;
+  color: #ffffff;
+  transform: translateY(-1px) scale(1.04);
+}
+
+:root[data-bbs-theme="dark"] .bbs-instagram-btn {
+  background: #222222;
+  border-color: #333333;
+  color: #ffffff;
+}
+
+:root[data-bbs-theme="dark"] .bbs-instagram-btn:hover {
+  background: #e50914;
+  border-color: #e50914;
+}
+
+.bbs-theme-toggle {
+  height: 32px;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1.5px solid #222222;
+  background: #ffffff;
+  color: #111111;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.bbs-theme-toggle:hover {
+  border-color: #e50914;
+  transform: scale(1.03);
+}
+
+.bbs-theme-half {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.bbs-theme-half--moon {
+  background: #111111;
+  color: #ffffff;
+}
+
+.bbs-theme-half--sun {
+  background: transparent;
+  color: #111111;
+}
+
+.bbs-theme-toggle.is-dark .bbs-theme-half--moon {
+  background: transparent;
+  color: #ffffff;
+}
+
+.bbs-theme-toggle.is-dark .bbs-theme-half--sun {
+  background: #e50914;
+  color: #ffffff;
+}
+
+.bbs-login-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 18px;
+  border: none;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #e50914, #b80008);
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(229, 9, 20, 0.26);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+.bbs-login-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(229, 9, 20, 0.34);
+  filter: brightness(1.04);
+}
+
+.bbs-login-btn:active {
+  transform: scale(0.97);
+}
+
+/* Logged-in user controls override to Red+Black+White */
+.bbs-navbar .user-profile-btn {
+  background: #f7f7f7;
+  border-color: #e5e5e5;
+}
+
+.bbs-navbar .user-profile-btn:hover {
+  background: #eeeeee;
+  border-color: #d4d4d4;
+}
+
+.bbs-navbar .user-avatar-placeholder {
+  background: linear-gradient(135deg, #e50914, #b80008);
+}
+
+.bbs-navbar .user-name-short {
+  color: #111111;
+}
+
+.bbs-navbar .user-provider-badge {
+  background: #fff1f2;
+  color: #e50914;
+}
+
+/* ================= MOBILE HAMBURGER ================= */
+
+.bbs-menu-button {
+  display: none;
+  width: 40px;
+  height: 38px;
+  border: 1px solid #dddddd;
+  background: #ffffff;
+  border-radius: 9px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.bbs-menu-button span {
+  width: 18px;
+  height: 2px;
+  background: #111111;
+  border-radius: 4px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.bbs-menu-button.active span:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.bbs-menu-button.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.bbs-menu-button.active span:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+.bbs-mobile-only-controls {
+  display: none;
+}
+
+/* ================= DARK THEME SUPPORT ================= */
+
+:root[data-bbs-theme="dark"] .bbs-navbar {
+  background: rgba(17, 17, 17, 0.96);
+  border-bottom-color: #262626;
+}
+
+:root[data-bbs-theme="dark"] .bbs-brand-main {
+  color: #ffffff;
+}
+
+:root[data-bbs-theme="dark"] .bbs-brand-sub {
+  color: #a3a3a3;
+}
+
+:root[data-bbs-theme="dark"] .bbs-nav-link {
+  color: #f5f5f5;
+}
+
+:root[data-bbs-theme="dark"] .bbs-nav-link:hover {
+  background: rgba(229, 9, 20, 0.14);
+  color: #ff4d57;
+}
+
+:root[data-bbs-theme="dark"] .bbs-nav-link.active {
+  color: #ffffff;
+}
+
+:root[data-bbs-theme="dark"] .bbs-nav-dropdown {
+  background: #171717;
+  border-color: #2b2b2b;
+}
+
+:root[data-bbs-theme="dark"] .bbs-nav-dropdown-item {
+  color: #f5f5f5;
+}
+
+:root[data-bbs-theme="dark"] .bbs-nav-dropdown-item:hover {
+  background: rgba(229, 9, 20, 0.16);
+  color: #ff4d57;
+}
+
+:root[data-bbs-theme="dark"] .bbs-nav-dropdown-divider {
+  background: #2b2b2b;
+}
+
+:root[data-bbs-theme="dark"] .bbs-theme-toggle {
+  background: #222222;
+  border-color: #333333;
+  color: #ffffff;
+}
+
+:root[data-bbs-theme="dark"] .bbs-menu-button {
+  background: #1c1c1c;
+  border-color: #333333;
+}
+
+:root[data-bbs-theme="dark"] .bbs-menu-button span {
+  background: #ffffff;
+}
+
+:root[data-bbs-theme="dark"] .bbs-navbar .user-profile-btn {
+  background: #222222;
+  border-color: #333333;
+}
+
+:root[data-bbs-theme="dark"] .bbs-navbar .user-name-short {
+  color: #ffffff;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1080px) {
+  .bbs-nav-links {
+    gap: 2px;
+  }
+
+  .bbs-nav-link {
+    padding: 8px 9px;
+    font-size: 12.5px;
+  }
+}
+
+@media (max-width: 920px) {
+  .bbs-navbar {
+    height: 58px;
+  }
+
+  .bbs-navbar-container {
+    width: calc(100% - 20px);
+    gap: 8px;
+  }
+
+  .bbs-menu-button {
+    display: inline-flex;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+  }
+
+  .bbs-brand {
+    margin-right: auto;
+    min-width: 0;
+  }
+
+  .bbs-desktop-only {
+    display: none !important;
+  }
+
+  .bbs-mobile-only-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 12px;
+    margin-top: 8px;
+    border-top: 1px solid #eeeeee;
+    width: 100%;
+  }
+
+  :root[data-bbs-theme="dark"] .bbs-mobile-only-controls {
+    border-top-color: #2b2b2b;
+  }
+
+  .bbs-nav-links {
+    position: fixed;
+    top: 58px;
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    border-bottom: 1px solid #eeeeee;
+    box-shadow: 0 18px 40px rgba(17, 17, 17, 0.12);
+    padding: 16px 18px 22px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    max-height: calc(100vh - 58px);
+    overflow-y: auto;
+    display: none;
+    z-index: 999;
+  }
+
+  :root[data-bbs-theme="dark"] .bbs-nav-links {
+    background: #141414;
+    border-bottom-color: #262626;
+  }
+
+  .bbs-nav-links.mobile-open {
+    display: flex;
+  }
+
+  .bbs-nav-link {
+    width: 100%;
+    justify-content: space-between;
+    padding: 11px 14px;
+    font-size: 14px;
+  }
+
+  .bbs-nav-dropdown {
+    position: static;
+    box-shadow: none;
+    border: 1px solid #eeeeee;
+    margin-top: 4px;
+    margin-bottom: 4px;
+  }
+
+  .bbs-nav-actions {
+    gap: 6px;
+  }
+}
+
+@media (max-width: 480px) {
+  .bbs-navbar {
+    height: 54px;
+  }
+
+  .bbs-navbar-container {
+    width: calc(100% - 16px);
+    gap: 6px;
+  }
+
+  .bbs-nav-links {
+    top: 54px;
+    max-height: calc(100vh - 54px);
+  }
+
+  .bbs-menu-button {
+    width: 30px;
+    height: 30px;
+    border: none;
+    background: transparent;
+    gap: 3.5px;
+  }
+
+  .bbs-brand {
+    gap: 6px;
+  }
+
+  .bbs-brand-icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .bbs-brand-icon svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .bbs-brand-main {
+    font-size: 14.5px;
+    letter-spacing: -0.4px;
+  }
+
+  .bbs-brand-sub {
+    font-size: 8.5px;
+  }
+
+  .bbs-nav-actions {
+    gap: 5px;
+  }
+
+  .bbs-instagram-btn {
+    width: 28px;
+    height: 28px;
+  }
+
+  .bbs-instagram-btn svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .bbs-theme-toggle {
+    height: 28px;
+    padding: 2px;
+  }
+
+  .bbs-theme-half {
+    width: 20px;
+    height: 20px;
+  }
+
+  .bbs-theme-half svg {
+    width: 11px;
+    height: 11px;
+  }
+
+  .bbs-login-btn {
+    padding: 6px 10px;
+    font-size: 11px;
+    gap: 4px;
+    border-radius: 7px;
+  }
+
+  .bbs-login-btn svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .bbs-navbar .user-profile-btn {
+    padding: 3px 7px;
+    gap: 5px;
+  }
+
+  .bbs-navbar .user-avatar,
+  .bbs-navbar .user-avatar-placeholder {
+    width: 24px;
+    height: 24px;
+    font-size: 11px;
+  }
+
+  .bbs-navbar .user-name-short {
+    font-size: 11px;
+    max-width: 60px;
+  }
+}
+
+@media (max-width: 355px) {
+  .bbs-brand-main {
+    font-size: 13px;
+  }
+
+  .bbs-brand-sub {
+    font-size: 7.5px;
+  }
+
+  .bbs-instagram-btn {
+    display: none;
+  }
+
+  .bbs-navbar .user-name-short {
+    display: none;
+  }
+}

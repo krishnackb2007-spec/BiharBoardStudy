@@ -1,5 +1,8 @@
 import { useNavigate, useParams } from "react-router-dom";
-import "./Arts12Subject.css";
+import { ResourceTypeIcon, UiIcon } from "../components/SubjectIcons";
+import SubjectHeroVisual from "../components/SubjectHeroVisual";
+import DarkPrepTipBanner from "../components/DarkPrepTipBanner";
+import QuickResourceStrip from "../components/QuickResourceStrip";
 
 function Arts12Subject() {
   const navigate = useNavigate();
@@ -7,217 +10,166 @@ function Arts12Subject() {
 
   const subjectName = subject
     ?.split("-")
-    .map(
-      (word) =>
-        word.charAt(0).toUpperCase() + word.slice(1)
-    )
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
     .join(" ");
 
-  const subjectIcons = {
-    history: "🏛️",
-    geography: "🌍",
-    "political-science": "⚖️",
-    economics: "📈",
-    sociology: "👥",
-    psychology: "🧠",
-    philosophy: "💭",
-    "home-science": "🏠",
-  };
-
-  const icon =
-    subjectIcons[subject?.toLowerCase()] || "📚";
-
   const openResource = (type) => {
-    navigate(
-      `/class-12/arts/${subject}/${type}`
-    );
+    navigate(`/class-12/arts/${subject}/${type}`);
   };
+
+  const resources = [
+    {
+      type: "pyq",
+      number: "10",
+      title: "10 Years PYQ",
+      subtitle: "Previous Year Questions",
+      description: `${subjectName} ke pichhle 10 saal ke Bihar Board papers.`,
+      featured: true,
+    },
+    {
+      type: "model-papers",
+      number: "5",
+      title: "Model Papers",
+      subtitle: "Practice Model Papers",
+      description: `Exam pattern ke according important model papers.`,
+    },
+    {
+      type: "objective",
+      number: "200",
+      title: "Objective Questions",
+      subtitle: "Important MCQ Questions",
+      description: `Board exam ke liye 200 important objective questions.`,
+    },
+    {
+      type: "subjective",
+      number: "50",
+      title: "Subjective Questions",
+      subtitle: "Important Questions",
+      description: `Short aur long answer ke 50 important subjective questions.`,
+    },
+  ];
 
   return (
-    <div className="arts12-subject-page">
+    <main className="bbs-page">
+      {/* ================= HERO ================= */}
+      <section className="bbs-subhero">
+        <div className="bbs-subhero-curve-left" aria-hidden="true" />
+        <div className="bbs-subhero-curve-right" aria-hidden="true" />
+        <img
+          src="/images/bseb-building.jpg"
+          alt=""
+          aria-hidden="true"
+          className="bbs-subhero-building"
+        />
 
-      {/* ================= HEADER ================= */}
+        <div className="bbs-wrap">
+          <div className="bbs-subhero-grid">
+            <div>
+              <button
+                type="button"
+                className="bbs-back-pill"
+                onClick={() => navigate("/class-12/arts")}
+              >
+                ← Back to Arts
+              </button>
 
-      <section className="arts12-subject-header">
+              <div>
+                <span className="bbs-subhero-badge">
+                  <UiIcon name="graduation" size={14} color="#FFFFFF" />
+                  <span>Class 12 Arts – {subjectName}</span>
+                </span>
+              </div>
 
-        <button
-          className="arts12-subject-back"
-          onClick={() => navigate("/class-12/arts")}
-        >
-          ← Back to Arts
-        </button>
+              <h1 className="bbs-subhero-title">
+                Prepare{" "}
+                <span className="bbs-red-underline">{subjectName}</span> Better
+              </h1>
 
-        <div className="arts12-subject-badge">
-          {icon} BIHAR BOARD • CLASS 12 • ARTS
+              <p className="bbs-subhero-subtitle">
+                Class 12 Bihar Board {subjectName} ke liye Previous Year
+                Questions, Model Papers aur Important Questions — sab ek jagah.
+              </p>
+
+              <div className="bbs-subhero-pills">
+                <div className="bbs-subhero-pill">
+                  <UiIcon name="shield" size={14} color="#E60012" />
+                  <span>Bihar Board Focused</span>
+                </div>
+                <div className="bbs-subhero-pill">
+                  <UiIcon name="check" size={14} color="#E60012" />
+                  <span>Chapter Wise Material</span>
+                </div>
+                <div className="bbs-subhero-pill">
+                  <UiIcon name="book" size={14} color="#E60012" />
+                  <span>Free &amp; Easy Access</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="bbs-subhero-visual">
+              <SubjectHeroVisual variant={subject} label={subjectName} />
+            </div>
+          </div>
         </div>
-
-        <h1>
-          {subjectName}
-          <span> Exam Preparation</span>
-        </h1>
-
-        <p>
-          Class 12 Bihar Board {subjectName} ke liye
-          Previous Year Questions, Model Papers aur
-          Important Questions — sab ek jagah.
-        </p>
-
       </section>
 
+      {/* ================= 4 RESOURCE CARDS ================= */}
+      <section className="bbs-cards-section">
+        <div className="bbs-wrap">
+          <div className="bbs-res-grid">
+            {resources.map((res) => (
+              <div
+                key={res.type}
+                className={`bbs-res-card ${res.featured ? "is-featured" : ""}`}
+                onClick={() => openResource(res.type)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    openResource(res.type);
+                  }
+                }}
+              >
+                <div className="bbs-res-head">
+                  <div className="bbs-res-head-left">
+                    <div className="bbs-res-icon">
+                      <ResourceTypeIcon type={res.type} size={28} />
+                    </div>
+                    <div className="bbs-res-head-text">
+                      <h3>{res.title}</h3>
+                      <span>{res.subtitle}</span>
+                    </div>
+                  </div>
 
-      {/* ================= RESOURCES ================= */}
+                  <span className="bbs-res-count">{res.number}</span>
+                </div>
 
-      <section className="arts12-resource-section">
+                <p className="bbs-res-desc">{res.description}</p>
 
-        <div className="arts12-section-heading">
-
-          <span>
-            CLASS 12 • ARTS • {subjectName?.toUpperCase()}
-          </span>
-
-          <h2>
-            {subjectName} Study Resources
-          </h2>
-
-          <p>
-            Apni preparation ke liye resource select karein.
-          </p>
-
+                <button
+                  type="button"
+                  className="bbs-res-btn"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    openResource(res.type);
+                  }}
+                >
+                  Explore →
+                </button>
+              </div>
+            ))}
+          </div>
         </div>
-
-
-        <div className="arts12-resource-grid">
-
-          {/* PYQ */}
-
-          <div
-            className="arts12-resource-card arts-pyq"
-            onClick={() => openResource("pyq")}
-          >
-
-            <div className="arts-resource-icon">
-              📄
-            </div>
-
-            <strong>
-              10
-            </strong>
-
-            <h3>
-              10 Years PYQ
-            </h3>
-
-            <p>
-              Previous Year Questions
-            </p>
-
-            <span>
-              Explore →
-            </span>
-
-          </div>
-
-
-          {/* MODEL */}
-
-          <div
-            className="arts12-resource-card arts-model"
-            onClick={() =>
-              openResource("model-papers")
-            }
-          >
-
-            <div className="arts-resource-icon">
-              📑
-            </div>
-
-            <strong>
-              5
-            </strong>
-
-            <h3>
-              Model Papers
-            </h3>
-
-            <p>
-              Practice Model Papers
-            </p>
-
-            <span>
-              Explore →
-            </span>
-
-          </div>
-
-
-          {/* OBJECTIVE */}
-
-          <div
-            className="arts12-resource-card arts-objective"
-            onClick={() =>
-              openResource("objective")
-            }
-          >
-
-            <div className="arts-resource-icon">
-              🎯
-            </div>
-
-            <strong>
-              200
-            </strong>
-
-            <h3>
-              Objective Questions
-            </h3>
-
-            <p>
-              Important MCQ Questions
-            </p>
-
-            <span>
-              Explore →
-            </span>
-
-          </div>
-
-
-          {/* SUBJECTIVE */}
-
-          <div
-            className="arts12-resource-card arts-subjective"
-            onClick={() =>
-              openResource("subjective")
-            }
-          >
-
-            <div className="arts-resource-icon">
-              ✍️
-            </div>
-
-            <strong>
-              50
-            </strong>
-
-            <h3>
-              Subjective Questions
-            </h3>
-
-            <p>
-              Important Questions
-            </p>
-
-            <span>
-              Explore →
-            </span>
-
-          </div>
-
-        </div>
-
       </section>
 
-    </div>
+      <DarkPrepTipBanner />
+
+      <QuickResourceStrip
+        basePath={`/class-12/arts/${subject}`}
+        subjectLabel={subjectName}
+      />
+    </main>
   );
 }
 

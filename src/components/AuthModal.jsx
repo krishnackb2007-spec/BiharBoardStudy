@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/useAuth";
+import { UiIcon } from "./SubjectIcons";
 import "./AuthModal.css";
 
 const ADMIN_EMAIL = "krishnackb2007@gmail.com";
@@ -231,7 +232,8 @@ function AuthModal() {
 
         <div className="auth-modal-header">
           <span className="auth-badge">
-            🎓 BiharBoardStudy Portal
+            <UiIcon name="graduation" size={14} color="#E50914" />
+            BiharBoardStudy Portal
           </span>
 
           <h2>
@@ -250,7 +252,7 @@ function AuthModal() {
         {/* SECURITY NOTICE */}
 
         <div className="auth-demo-notice">
-          <span>🔐</span>
+          <UiIcon name="shield" size={16} color="#E50914" />
 
           <span>
             <strong>Admin Access Only:</strong>{" "}
@@ -263,7 +265,7 @@ function AuthModal() {
 
         {error && (
           <div className="auth-alert error">
-            <span>⚠️</span>
+            <UiIcon name="alert" size={16} color="#E50914" />
             <span>{error}</span>
           </div>
         )}
@@ -272,7 +274,7 @@ function AuthModal() {
 
         {success && (
           <div className="auth-alert success">
-            <span>✅</span>
+            <UiIcon name="check" size={16} color="#E50914" />
             <span>{success}</span>
           </div>
         )}
@@ -291,7 +293,7 @@ function AuthModal() {
 
               <div className="auth-input-wrapper">
                 <span className="auth-input-icon">
-                  📧
+                  <UiIcon name="mail" size={16} />
                 </span>
 
                 <input
@@ -320,7 +322,7 @@ function AuthModal() {
 
                 <div className="auth-input-wrapper">
                   <span className="auth-input-icon">
-                    🔒
+                    <UiIcon name="lock" size={16} />
                   </span>
 
                   <input
@@ -351,9 +353,10 @@ function AuthModal() {
                     }
                     aria-label="Toggle password visibility"
                   >
-                    {showPassword
-                      ? "👁️"
-                      : "🙈"}
+                    <UiIcon
+                      name={showPassword ? "eye" : "eyeOff"}
+                      size={16}
+                    />
                   </button>
                 </div>
               </div>
@@ -410,7 +413,8 @@ function AuthModal() {
               </p>
             ) : (
               <p>
-                🔒 Admin access only
+                <UiIcon name="lock" size={14} />
+                <span>Admin access only</span>
               </p>
             )}
           </div>
